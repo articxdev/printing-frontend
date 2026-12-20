@@ -20,7 +20,7 @@ const csp = [
   "img-src 'self' data: blob: https://*.cashfree.com https://cashfree.com https://*.supabase.co",
   "font-src 'self' data:",
   "connect-src 'self' https://*.supabase.co https://*.cashfree.com https://cashfree.com https://sandbox.cashfree.com https://api.cashfree.com",
-  "frame-src 'self' https://*.cashfree.com https://cashfree.com https://sdk.cashfree.com",
+  "frame-src 'self' blob: https://*.cashfree.com https://cashfree.com https://sdk.cashfree.com",
   "form-action 'self' https://*.cashfree.com https://cashfree.com",
   "worker-src 'self' blob:",
   "object-src 'none'",

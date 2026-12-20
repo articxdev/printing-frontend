@@ -43,7 +43,7 @@ export function KioskDetailDialog({ kioskId, onClose }: { kioskId: string | null
           <Skeleton className="h-40 w-full" />
         </div>
       )}
-      {detail.isError && <p className="rounded-lg bg-red-50 p-3 text-sm text-red-700">{errorMessage(detail.error)}</p>}
+      {detail.isError && <p className="rounded-2xl border border-clay-200 bg-clay-50 p-4 text-sm text-clay-800">{errorMessage(detail.error)}</p>}
       {k && (
         <div className="space-y-5 text-sm">
           <div className="flex flex-wrap items-center gap-2">
@@ -52,7 +52,7 @@ export function KioskDetailDialog({ kioskId, onClose }: { kioskId: string | null
             <Badge tone="neutral">Queue {k.queue_length}</Badge>
           </div>
 
-          <dl className="grid grid-cols-2 gap-x-4 gap-y-2 rounded-lg border p-3 sm:grid-cols-3">
+          <dl className="grid grid-cols-2 gap-x-4 gap-y-3 rounded-2xl border border-gray-200 p-4 sm:grid-cols-3">
             {[
               ["Location", k.location || "—"],
               ["Printer", k.printer_state ?? "unknown"],
@@ -84,7 +84,7 @@ export function KioskDetailDialog({ kioskId, onClose }: { kioskId: string | null
                     <p className="font-mono text-xs text-gray-500">
                       {e.order_id} · {formatDateTime(e.at)}
                     </p>
-                    <p className="text-red-700">{e.error ?? "Unknown error"}</p>
+                    <p className="text-clay-700">{e.error ?? "Unknown error"}</p>
                   </li>
                 ))}
               </ul>

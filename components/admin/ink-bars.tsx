@@ -9,10 +9,10 @@ export function InkBars({ ink }: { ink: Record<string, unknown> | null | undefin
         return (
           <div key={name} className="flex items-center gap-2 text-xs">
             <span className="w-14 truncate capitalize text-gray-500">{name.replaceAll("_", " ")}</span>
-            <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-gray-200">
+            <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-brand-100">
               {known && (
                 <span
-                  className={`block h-full rounded-full ${value < 15 ? "bg-red-500" : value < 40 ? "bg-amber-500" : "bg-emerald-500"}`}
+                  className={`block h-full rounded-full ${value < 15 ? "bg-clay-500" : value < 40 ? "bg-amber-500" : "bg-brand-500"}`}
                   style={{ width: `${value}%` }}
                 />
               )}

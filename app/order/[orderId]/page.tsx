@@ -66,23 +66,23 @@ function OrderView() {
   return (
     <div className="min-h-dvh">
       <TestModeBanner />
-      <header className="border-b border-gray-200 bg-white">
-        <div className="mx-auto flex max-w-md items-center justify-between px-5 py-3">
-          <Link href="/" className="flex items-center gap-2 font-semibold">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-700 text-sm font-bold text-white">PK</span>
-            Print Kiosk
+      <header className="glass-header sticky top-0 z-40">
+        <div className="mx-auto flex max-w-md items-center justify-between px-5 py-3.5">
+          <Link href="/" className="flex items-center gap-2.5 font-semibold">
+            <span className="brand-mark flex h-8 w-8 text-xs font-bold">PK</span>
+            <span className="font-display tracking-tight text-ink">Print Kiosk</span>
           </Link>
-          <span className="font-mono text-xs text-gray-500">{orderId}</span>
+          <span className="max-w-[45%] truncate rounded-full bg-brand-50 px-3 py-1 font-mono text-[11px] text-brand-800">{orderId}</span>
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-md space-y-4 px-4 py-5 pb-16">
+      <main className="mx-auto w-full max-w-md animate-fade-up space-y-4 px-4 py-6 pb-20">
         {!online && <ErrorBanner message="You are offline. We will keep trying to reconnect." />}
 
         {!token && (
           <Card>
-            <h1 className="font-semibold">Order link incomplete</h1>
-            <p className="mt-1 text-sm text-gray-600">
+            <h1 className="font-display text-xl font-semibold tracking-tight">Order link incomplete</h1>
+            <p className="mt-2 text-sm leading-relaxed text-gray-600">
               We could not find the secure token for this order in this tab. Scan the kiosk QR code again or open the link you
               were given.
             </p>
@@ -92,11 +92,11 @@ function OrderView() {
         {token && order.isLoading && <PageSpinner label="Loading your order…" />}
 
         {token && notFound && (
-          <Card className="space-y-2">
-            <h1 className="font-semibold">Order not found</h1>
-            <p className="text-sm text-gray-600">This order does not exist, or the link is no longer valid.</p>
+          <Card className="space-y-3">
+            <h1 className="font-display text-xl font-semibold tracking-tight">Order not found</h1>
+            <p className="text-sm leading-relaxed text-gray-600">This order does not exist, or the link is no longer valid.</p>
             <p className="text-sm text-gray-600">
-              Support: <span className="font-medium">{support}</span>
+              Support: <span className="font-semibold text-brand-900">{support}</span>
             </p>
           </Card>
         )}
@@ -107,11 +107,11 @@ function OrderView() {
 
         {data && (
           <>
-            <Card className="space-y-4">
+            <Card className="space-y-5">
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <p className="text-xs uppercase tracking-wide text-gray-500">Order status</p>
-                  <h1 className="mt-0.5 text-xl font-bold">{statusLabel(data.status)}</h1>
+                  <p className="eyebrow">Order status</p>
+                  <h1 className="mt-1.5 font-display text-2xl font-semibold tracking-tight text-ink">{statusLabel(data.status)}</h1>
                 </div>
                 <Badge
                   tone={
@@ -120,7 +120,7 @@ function OrderView() {
                       : isProblem(data.status)
                         ? "danger"
                         : data.status === "REFUNDED" || data.status === "REFUND_INITIATED"
-                          ? "purple"
+                          ? "clay"
                           : data.status === "PAYMENT_PENDING"
                             ? "warning"
                             : "info"
@@ -131,88 +131,90 @@ function OrderView() {
               </div>
 
               {data.status === "DONE" && (
-                <div className="flex items-start gap-3 rounded-lg bg-emerald-50 p-3 text-emerald-900">
-                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0" aria-hidden />
+                <div className="flex items-start gap-3 rounded-2xl border border-brand-200 bg-gradient-to-br from-brand-50 to-white p-4 text-brand-900">
+                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-brand-600" aria-hidden />
                   <div>
-                    <p className="font-medium">Your pages are ready</p>
-                    <p className="text-sm">Please collect them from the kiosk.</p>
+                    <p className="font-semibold">Your pages are ready</p>
+                    <p className="mt-0.5 text-sm text-brand-800">Please collect them from the kiosk.</p>
                   </div>
                 </div>
               )}
 
               {isProblem(data.status) && (
-                <div className="space-y-3 rounded-lg bg-red-50 p-3 text-red-900">
-                  <div className="flex items-start gap-2">
-                    <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0" aria-hidden />
-                    <p className="text-sm font-medium">{PROBLEM_MESSAGE}</p>
+                <div className="space-y-3 rounded-2xl border border-clay-200 bg-clay-50 p-4 text-clay-900">
+                  <div className="flex items-start gap-3">
+                    <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-clay-600" aria-hidden />
+                    <p className="text-sm font-semibold">{PROBLEM_MESSAGE}</p>
                   </div>
                   <p className="text-sm">
-                    Support: <span className="font-medium">{support}</span>
+                    Support: <span className="font-semibold">{support}</span>
                   </p>
                   <CopyButton value={orderId} label="Copy order ID" />
                 </div>
               )}
 
               {(data.status === "REFUND_INITIATED" || data.status === "REFUNDED") && (
-                <div className="rounded-lg bg-violet-50 p-3 text-sm text-violet-900">
-                  <p className="font-medium">{data.message}</p>
-                  {data.refund_status && <p className="mt-1">Refund status: {data.refund_status}</p>}
-                  <p className="mt-1">Refunds go back to the original payment method and can take several business days.</p>
+                <div className="rounded-2xl border border-clay-200 bg-clay-50 p-4 text-sm text-clay-900">
+                  <p className="font-semibold">{data.message}</p>
+                  {data.refund_status && <p className="mt-1.5">Refund status: {data.refund_status}</p>}
+                  <p className="mt-1.5 leading-relaxed">Refunds go back to the original payment method and can take several business days.</p>
                 </div>
               )}
 
               {(data.status === "EXPIRED" || data.status === "CANCELLED") && (
-                <div className="rounded-lg bg-gray-100 p-3 text-sm text-gray-700">
+                <div className="rounded-2xl bg-gray-100 p-4 text-sm text-gray-700">
                   <p>{data.message}</p>
-                  {data.status === "CANCELLED" && <p className="mt-1">If money was deducted, contact support with your order ID.</p>}
+                  {data.status === "CANCELLED" && <p className="mt-1.5">If money was deducted, contact support with your order ID.</p>}
                 </div>
               )}
 
               {data.status === "PAYMENT_PENDING" && (
-                <div className="space-y-2 rounded-lg bg-amber-50 p-3 text-sm text-amber-900">
-                  <p className="flex items-center gap-2 font-medium">
+                <div className="space-y-2.5 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
+                  <p className="flex items-center gap-2 font-semibold">
                     <Clock className="h-4 w-4 animate-pulse" aria-hidden />
                     Confirming your payment…
                   </p>
-                  <p>This page updates automatically. You can safely keep it open; do not pay again.</p>
+                  <p className="leading-relaxed">This page updates automatically. You can safely keep it open; do not pay again.</p>
                   {pendingLong && (
-                    <p>
+                    <p className="leading-relaxed">
                       This is taking longer than usual. If money was deducted, please contact support with your order ID:{" "}
-                      <span className="font-medium">{support}</span>
+                      <span className="font-semibold">{support}</span>
                     </p>
                   )}
                 </div>
               )}
 
               {!isProblem(data.status) && !["DONE", "REFUNDED", "EXPIRED", "CANCELLED", "REFUND_INITIATED"].includes(data.status) && (
-                <Stepper current={currentStep(data.status)} />
+                <div className="surface-panel p-5">
+                  <Stepper current={currentStep(data.status)} />
+                </div>
               )}
 
               {data.queue_position !== null && data.status === "QUEUED" && (
-                <p className="rounded-lg bg-blue-50 p-3 text-sm text-blue-900">
-                  You are position <span className="font-semibold">{data.queue_position}</span> in the queue.
+                <p className="rounded-2xl border border-brand-100 bg-brand-50 p-4 text-sm text-brand-900">
+                  You are position <span className="font-display text-lg font-semibold">{data.queue_position}</span> in the queue.
                 </p>
               )}
 
               <dl className="divide-y divide-gray-100 border-t border-gray-100 pt-2 text-sm">
                 {data.amount_paise !== null && (
-                  <div className="flex justify-between py-2">
+                  <div className="flex justify-between py-3">
                     <dt className="text-gray-500">Amount</dt>
-                    <dd className="font-medium">{formatRupees(data.amount_paise)}</dd>
+                    <dd className="font-semibold text-ink">{formatRupees(data.amount_paise)}</dd>
                   </div>
                 )}
                 {data.pages_selected !== null && (
-                  <div className="flex justify-between py-2">
+                  <div className="flex justify-between py-3">
                     <dt className="text-gray-500">Pages × copies</dt>
-                    <dd className="font-medium">
+                    <dd className="font-semibold text-ink">
                       {data.pages_selected} × {data.copies ?? 1} {data.color ? "(colour)" : "(B&W)"}
                     </dd>
                   </div>
                 )}
-                <div className="flex justify-between py-2">
+                <div className="flex justify-between py-3">
                   <dt className="text-gray-500">Order ID</dt>
                   <dd className="flex items-center gap-2">
-                    <span className="font-mono text-xs">{orderId}</span>
+                    <span className="font-mono text-xs text-ink">{orderId}</span>
                     <CopyButton value={orderId} label="Copy" />
                   </dd>
                 </div>
@@ -227,10 +229,10 @@ function OrderView() {
           </>
         )}
 
-        <nav className="flex justify-center gap-4 pt-4 text-xs text-gray-500">
-          <Link href="/terms" className="underline">Terms</Link>
-          <Link href="/privacy" className="underline">Privacy</Link>
-          <Link href="/refund" className="underline">Refund policy</Link>
+        <nav className="flex justify-center gap-5 pt-6 text-xs">
+          <Link href="/terms" className="quiet-link">Terms</Link>
+          <Link href="/privacy" className="quiet-link">Privacy</Link>
+          <Link href="/refund" className="quiet-link">Refund policy</Link>
         </nav>
       </main>
     </div>

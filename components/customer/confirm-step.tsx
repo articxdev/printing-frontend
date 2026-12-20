@@ -61,13 +61,14 @@ export function ConfirmStep({
   }
 
   return (
-    <Card className="space-y-5">
+    <Card className="animate-fade-up space-y-6">
       <div>
-        <h2 className="text-lg font-semibold">Review and pay</h2>
-        <p className="text-sm text-gray-600">Check the details before paying.</p>
+        <p className="eyebrow">Almost done</p>
+        <h2 className="mt-1.5 font-display text-2xl font-semibold tracking-tight">Review and pay</h2>
+        <p className="mt-1.5 text-sm text-gray-600">Check the details before paying.</p>
       </div>
 
-      <dl className="divide-y divide-gray-100 rounded-xl border border-gray-200 text-sm">
+      <dl className="divide-y divide-gray-100 overflow-hidden rounded-2xl border border-gray-200 text-sm">
         {[
           ["File", filename],
           ["Pages in file", String(pages)],
@@ -76,44 +77,42 @@ export function ConfirmStep({
           ["Colour", quote.color ? "Colour" : "Black & white"],
           ["Page range", quote.pageRange || "All pages"],
         ].map(([label, value]) => (
-          <div key={label} className="flex justify-between gap-4 px-4 py-2.5">
+          <div key={label} className="flex justify-between gap-4 bg-white px-4 py-3">
             <dt className="text-gray-500">{label}</dt>
-            <dd className="max-w-[60%] truncate text-right font-medium text-ink">{value}</dd>
+            <dd className="max-w-[60%] truncate text-right font-semibold text-ink">{value}</dd>
           </div>
         ))}
-        <div className="flex justify-between gap-4 bg-brand-50 px-4 py-3">
-          <dt className="font-medium text-brand-900">Amount to pay</dt>
-          <dd className="text-lg font-bold text-brand-900">{formatRupees(quote.amountPaise)}</dd>
+        <div className="flex items-baseline justify-between gap-4 bg-brand-50 px-4 py-4">
+          <dt className="font-semibold text-brand-900">Amount to pay</dt>
+          <dd className="font-display text-2xl font-semibold text-brand-900">{formatRupees(quote.amountPaise)}</dd>
         </div>
       </dl>
 
-      <div className="space-y-2">
-        <label className="flex cursor-pointer items-start gap-3 text-sm">
-          <input
-            type="checkbox"
-            checked={terms}
-            onChange={(e) => setTerms(e.target.checked)}
-            className="mt-0.5 h-5 w-5 rounded border-gray-300 text-brand-700 focus:ring-brand-500"
-          />
-          <span>
-            I agree to the{" "}
-            <a href="/terms" target="_blank" rel="noreferrer" className="text-brand-700 underline">Terms</a>,{" "}
-            <a href="/privacy" target="_blank" rel="noreferrer" className="text-brand-700 underline">Privacy</a> and{" "}
-            <a href="/refund" target="_blank" rel="noreferrer" className="text-brand-700 underline">Refund policy</a>.
-          </span>
-        </label>
-      </div>
+      <label className="flex cursor-pointer items-start gap-3 rounded-2xl bg-gray-50/70 p-4 text-sm leading-relaxed">
+        <input
+          type="checkbox"
+          checked={terms}
+          onChange={(e) => setTerms(e.target.checked)}
+          className="mt-0.5 h-5 w-5 shrink-0 rounded-md border-gray-300 accent-brand-700"
+        />
+        <span className="text-gray-700">
+          I agree to the{" "}
+          <a href="/terms" target="_blank" rel="noreferrer" className="font-semibold text-brand-700 underline decoration-brand-300 underline-offset-4">Terms</a>,{" "}
+          <a href="/privacy" target="_blank" rel="noreferrer" className="font-semibold text-brand-700 underline decoration-brand-300 underline-offset-4">Privacy</a> and{" "}
+          <a href="/refund" target="_blank" rel="noreferrer" className="font-semibold text-brand-700 underline decoration-brand-300 underline-offset-4">Refund policy</a>.
+        </span>
+      </label>
 
       <PaymentHint />
 
       {paymentMode && !matches && (
-        <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-700">
+        <p role="alert" className="rounded-2xl border border-clay-200 bg-clay-50 p-3.5 text-sm text-clay-800">
           {modeMismatchMessage(paymentMode, envMode)}
         </p>
       )}
-      {error && <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-700">{error}</p>}
+      {error && <p role="alert" className="rounded-2xl border border-clay-200 bg-clay-50 p-3.5 text-sm text-clay-800">{error}</p>}
 
-      <div className="flex flex-col-reverse gap-2 sm:flex-row">
+      <div className="flex flex-col-reverse gap-3 sm:flex-row">
         <Button variant="secondary" size="lg" onClick={onBack} disabled={paying} className="sm:flex-1">
           Back
         </Button>
@@ -127,7 +126,7 @@ export function ConfirmStep({
           {quote.amountPaise >= 0 ? `Pay ${formatRupees(quote.amountPaise)}` : "Pay"}
         </Button>
       </div>
-      <p className="text-center text-xs text-gray-500">Payment opens in a secure Cashfree window. Your order page updates automatically.</p>
+      <p className="text-center text-xs leading-relaxed text-gray-500">Payment opens in a secure Cashfree window. Your order page updates automatically.</p>
     </Card>
   );
 }

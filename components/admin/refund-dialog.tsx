@@ -90,10 +90,10 @@ export function RefundDialog({
           <Skeleton className="h-32 w-full" />
         </div>
       ) : detail.isError ? (
-        <p className="rounded-lg bg-red-50 p-3 text-sm text-red-700">{errorMessage(detail.error)}</p>
+        <p className="rounded-2xl border border-clay-200 bg-clay-50 p-4 text-sm text-clay-800">{errorMessage(detail.error)}</p>
       ) : result ? (
         <div className="space-y-3 text-sm">
-          <p className="rounded-lg bg-emerald-50 p-3 text-emerald-800">{result.message}</p>
+          <p className="rounded-2xl border border-brand-200 bg-brand-50 p-4 text-brand-900">{result.message}</p>
           <dl className="space-y-1">
             <div className="flex justify-between">
               <dt className="text-gray-500">Refund amount</dt>
@@ -125,7 +125,7 @@ export function RefundDialog({
         </div>
       ) : confirming ? (
         <div className="space-y-4 text-sm">
-          <p className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-amber-900">
+          <p className="rounded-2xl border border-clay-200 bg-clay-50 p-4 text-clay-900">
             This will refund <strong>{formatRupees(amountPaise ?? 0)}</strong> to the customer&apos;s original payment method. This
             cannot be undone.
           </p>
@@ -150,7 +150,7 @@ export function RefundDialog({
         </div>
       ) : (
         <div className="space-y-4">
-          <dl className="grid grid-cols-3 gap-2 rounded-lg border border-gray-200 p-3 text-sm">
+          <dl className="grid grid-cols-3 gap-3 rounded-2xl border border-gray-200 p-4 text-sm">
             <div>
               <dt className="text-xs text-gray-500">Paid</dt>
               <dd className="font-semibold">{formatRupees(paid)}</dd>
@@ -176,7 +176,7 @@ export function RefundDialog({
                     type="button"
                     onClick={() => setMode("full")}
                     aria-pressed={mode === "full"}
-                    className={`tap-target flex-1 rounded-lg border px-3 py-2 text-sm font-medium ${mode === "full" ? "border-brand-700 bg-brand-50 text-brand-800" : "border-gray-300 bg-white"}`}
+                    className={`tap-target flex-1 rounded-lg border px-3 py-2 text-sm font-medium ${mode === "full" ? "border-brand-600 bg-brand-50 text-brand-800 ring-2 ring-brand-100" : "border-gray-200 bg-white hover:bg-brand-50/50"}`}
                   >
                     Full ({formatRupees(remaining)})
                   </button>
@@ -184,7 +184,7 @@ export function RefundDialog({
                     type="button"
                     onClick={() => setMode("partial")}
                     aria-pressed={mode === "partial"}
-                    className={`tap-target flex-1 rounded-lg border px-3 py-2 text-sm font-medium ${mode === "partial" ? "border-brand-700 bg-brand-50 text-brand-800" : "border-gray-300 bg-white"}`}
+                    className={`tap-target flex-1 rounded-lg border px-3 py-2 text-sm font-medium ${mode === "partial" ? "border-brand-600 bg-brand-50 text-brand-800 ring-2 ring-brand-100" : "border-gray-200 bg-white hover:bg-brand-50/50"}`}
                   >
                     Partial
                   </button>

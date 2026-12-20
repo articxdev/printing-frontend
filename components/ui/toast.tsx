@@ -19,15 +19,15 @@ interface ToastContextValue {
 const ToastContext = createContext<ToastContextValue | null>(null);
 
 const toneStyles: Record<ToastTone, string> = {
-  success: "border-emerald-200 bg-emerald-50 text-emerald-900",
-  error: "border-red-200 bg-red-50 text-red-900",
-  info: "border-blue-200 bg-blue-50 text-blue-900",
+  success: "border-brand-200 bg-brand-50 text-brand-900",
+  error: "border-clay-200 bg-clay-50 text-clay-900",
+  info: "border-gray-200 bg-white text-brand-900",
 };
 
 const toneIcon: Record<ToastTone, ReactNode> = {
-  success: <CheckCircle2 className="h-5 w-5 text-emerald-600" />,
-  error: <AlertCircle className="h-5 w-5 text-red-600" />,
-  info: <Info className="h-5 w-5 text-blue-600" />,
+  success: <CheckCircle2 className="h-5 w-5 shrink-0 text-brand-600" />,
+  error: <AlertCircle className="h-5 w-5 shrink-0 text-clay-600" />,
+  info: <Info className="h-5 w-5 shrink-0 text-brand-600" />,
 };
 
 export function ToastProvider({ children }: { children: ReactNode }) {
@@ -49,16 +49,24 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   return (
     <ToastContext.Provider value={value}>
       {children}
-      <div aria-live="polite" aria-atomic="false" className="pointer-events-none fixed inset-x-0 bottom-4 z-[60] flex flex-col items-center gap-2 px-4 sm:items-end sm:pr-6">
+      <div aria-live="polite" aria-atomic="false" className="pointer-events-none fixed inset-x-0 bottom-6 z-[60] flex flex-col items-center gap-2 px-4 sm:items-end sm:pr-6">
         {toasts.map((t) => (
           <div
             key={t.id}
             role="status"
-            className={cn("pointer-events-auto flex w-full max-w-sm items-start gap-2 rounded-lg border p-3 text-sm shadow-lg", toneStyles[t.tone])}
+            className={cn(
+              "pointer-events-auto flex w-full max-w-sm animate-toast-in items-start gap-3 rounded-2xl border p-3.5 text-sm shadow-lift",
+              toneStyles[t.tone],
+            )}
           >
             {toneIcon[t.tone]}
-            <span className="flex-1">{t.message}</span>
-            <button type="button" onClick={() => dismiss(t.id)} aria-label="Dismiss notification" className="rounded p-0.5 hover:bg-black/5">
+            <span className="flex-1 leading-snug">{t.message}</span>
+            <button
+              type="button"
+              onClick={() => dismiss(t.id)}
+              aria-label="Dismiss notification"
+              className="rounded-full p-1 opacity-60 hover:bg-black/5 hover:opacity-100"
+            >
               <X className="h-4 w-4" />
             </button>
           </div>

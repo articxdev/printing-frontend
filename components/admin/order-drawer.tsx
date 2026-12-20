@@ -29,7 +29,7 @@ export function OrderDrawer({ orderId, onClose }: { orderId: string | null; onCl
           <Skeleton className="h-40 w-full" />
         </div>
       )}
-      {detail.isError && <p className="rounded-lg bg-red-50 p-3 text-sm text-red-700">{errorMessage(detail.error)}</p>}
+      {detail.isError && <p className="rounded-2xl border border-clay-200 bg-clay-50 p-4 text-sm text-clay-800">{errorMessage(detail.error)}</p>}
       {o && (
         <div className="space-y-5 text-sm">
           <div className="flex flex-wrap items-center gap-2">
@@ -38,7 +38,7 @@ export function OrderDrawer({ orderId, onClose }: { orderId: string | null; onCl
             {o.paid_at && <Badge tone="success">Paid {formatDateTime(o.paid_at)}</Badge>}
           </div>
 
-          <dl className="grid grid-cols-2 gap-x-4 gap-y-2 rounded-lg border border-gray-200 p-3 sm:grid-cols-3">
+          <dl className="grid grid-cols-2 gap-x-4 gap-y-3 rounded-2xl border border-gray-200 p-4 sm:grid-cols-3">
             {[
               ["Kiosk", o.kiosk_id],
               ["Amount", formatRupees(o.amount_paise)],
@@ -66,7 +66,7 @@ export function OrderDrawer({ orderId, onClose }: { orderId: string | null; onCl
           </dl>
 
           {o.failure_reason && (
-            <p className="rounded-lg bg-red-50 p-3 text-red-800">
+            <p className="rounded-2xl border border-clay-200 bg-clay-50 p-4 text-clay-900">
               <span className="font-medium">Failure: </span>
               {o.failure_reason}
             </p>
@@ -103,7 +103,7 @@ export function OrderDrawer({ orderId, onClose }: { orderId: string | null; onCl
               <ol className="space-y-2 border-l border-gray-200 pl-4">
                 {o.events.map((e) => (
                   <li key={e.id} className="relative">
-                    <span className="absolute -left-[21px] top-1.5 h-2.5 w-2.5 rounded-full bg-brand-600" aria-hidden />
+                    <span className="absolute -left-[21px] top-1.5 h-2.5 w-2.5 rounded-full bg-brand-600 ring-4 ring-brand-100" aria-hidden />
                     <p className="font-medium text-gray-800">
                       {e.type}
                       {e.from && e.to && (

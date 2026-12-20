@@ -72,7 +72,7 @@ export default function AdminOrdersPage() {
 
   return (
     <div className="space-y-4">
-      <h1 className="text-xl font-bold">Orders</h1>
+      <h1 className="font-display text-2xl font-semibold tracking-tight text-ink">Orders</h1>
 
       <Card>
         <form onSubmit={apply} className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
@@ -128,7 +128,7 @@ export default function AdminOrdersPage() {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="border-b bg-gray-50 text-xs uppercase tracking-wide text-gray-500">
+              <thead className="border-b border-gray-200 bg-brand-50/60 text-xs uppercase tracking-wide text-brand-800">
                 <tr>
                   <th scope="col" className="px-4 py-2.5">Order</th>
                   <th scope="col" className="px-4 py-2.5">Status</th>
@@ -141,7 +141,7 @@ export default function AdminOrdersPage() {
               </thead>
               <tbody className="divide-y">
                 {orders.data.items.map((o) => (
-                  <tr key={o.id} className="hover:bg-gray-50">
+                  <tr key={o.id} className="transition-colors hover:bg-brand-50/60">
                     <td className="px-4 py-2.5 font-mono text-xs">{o.id}</td>
                     <td className="px-4 py-2.5"><StatusBadge status={o.status} /></td>
                     <td className="hidden px-4 py-2.5 text-gray-600 md:table-cell">{o.kiosk_id}</td>

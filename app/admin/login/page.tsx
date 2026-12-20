@@ -2,6 +2,7 @@
 
 import { Suspense, useEffect, useState, type FormEvent } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
+import { Leaf } from "lucide-react";
 
 import { useAdminAuth } from "@/lib/admin-auth";
 import { ApiError } from "@/lib/api";
@@ -43,14 +44,20 @@ function LoginForm() {
   if (isLoading) return <PageSpinner label="Checking your session…" />;
 
   return (
-    <div className="flex min-h-[70dvh] items-center justify-center px-4 py-10">
-      <Card className="w-full max-w-sm space-y-5">
+    <main className="relative flex min-h-[70dvh] items-center justify-center overflow-hidden px-4 py-10">
+      <div aria-hidden className="organic-field -right-20 -top-20 h-80 w-80 bg-brand-200/60" />
+      <div aria-hidden className="organic-field -bottom-24 -left-20 h-80 w-80 bg-brand-100" />
+
+      <Card className="relative w-full max-w-sm animate-fade-up space-y-6 p-8">
         <div className="text-center">
-          <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-brand-700 text-lg font-bold text-white">PK</div>
-          <h1 className="text-xl font-bold">Staff sign in</h1>
-          <p className="mt-1 text-sm text-gray-500">Manage orders, kiosks and refunds.</p>
+          <span className="brand-mark mx-auto mb-4 flex h-14 w-14 text-base font-bold">PK</span>
+          <div className="flex items-center justify-center gap-2">
+            <h1 className="font-display text-2xl font-semibold tracking-tight">Staff sign in</h1>
+            <Leaf className="h-4 w-4 text-brand-400" aria-hidden />
+          </div>
+          <p className="mt-1.5 text-sm text-gray-500">Manage orders, kiosks and refunds.</p>
         </div>
-        <form onSubmit={submit} className="space-y-4">
+        <form onSubmit={submit} className="space-y-5">
           <Field label="Email" htmlFor="email">
             <Input id="email" type="email" autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} required autoFocus />
           </Field>
@@ -58,7 +65,7 @@ function LoginForm() {
             <Input id="password" type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} required />
           </Field>
           {error && (
-            <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-700">
+            <p role="alert" className="rounded-2xl border border-clay-200 bg-clay-50 p-3.5 text-sm text-clay-800">
               {error}
             </p>
           )}
@@ -67,7 +74,7 @@ function LoginForm() {
           </Button>
         </form>
       </Card>
-    </div>
+    </main>
   );
 }
 

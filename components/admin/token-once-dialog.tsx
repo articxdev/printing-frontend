@@ -31,14 +31,14 @@ export function TokenOnceDialog({
       size="md"
     >
       <div className="space-y-4">
-        <div className="flex items-start gap-2 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
+        <div className="flex items-start gap-3 rounded-2xl border border-clay-200 bg-clay-50 p-4 text-sm text-clay-900">
           <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
           If you lose this token you will have to rotate it, and the current agent will stop working until it is updated.
         </div>
 
         <div className="space-y-2">
           <p className="text-sm font-medium">Agent token</p>
-          <div className="flex items-center gap-2 rounded-lg border bg-gray-50 p-2">
+          <div className="flex items-center gap-2 rounded-2xl border border-brand-100 bg-brand-50/60 p-3">
             <code className="min-w-0 flex-1 break-all font-mono text-xs">{token}</code>
             <CopyButton value={token} />
           </div>
@@ -46,7 +46,7 @@ export function TokenOnceDialog({
 
         <div className="space-y-2">
           <p className="text-sm font-medium">Customer link &amp; QR</p>
-          <div className="flex flex-col items-center gap-3 rounded-lg border p-4 sm:flex-row">
+          <div className="flex flex-col items-center gap-4 rounded-2xl border border-gray-200 p-5 sm:flex-row">
             <QrCode value={kioskUrl} size={140} />
             <div className="min-w-0 flex-1 space-y-2 text-center sm:text-left">
               {kioskName && <p className="font-medium">{kioskName}</p>}

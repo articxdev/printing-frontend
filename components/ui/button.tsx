@@ -8,17 +8,21 @@ type Variant = "primary" | "secondary" | "ghost" | "danger" | "success";
 type Size = "sm" | "md" | "lg";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-brand-700 text-white hover:bg-brand-800 focus-visible:outline-brand-700 disabled:bg-brand-200",
-  secondary: "border border-gray-300 bg-white text-ink hover:bg-gray-50 focus-visible:outline-gray-500",
-  ghost: "text-gray-700 hover:bg-gray-100 focus-visible:outline-gray-500",
-  danger: "bg-red-600 text-white hover:bg-red-700 focus-visible:outline-red-600 disabled:bg-red-300",
-  success: "bg-emerald-600 text-white hover:bg-emerald-700 focus-visible:outline-emerald-600 disabled:bg-emerald-300",
+  primary:
+    "bg-brand-700 text-white shadow-glow hover:bg-brand-800 hover:shadow-lift active:scale-[0.985] focus-visible:outline-brand-700 disabled:bg-brand-200 disabled:shadow-none",
+  secondary:
+    "border border-gray-200 bg-white text-brand-900 shadow-soft hover:border-brand-200 hover:bg-brand-50 active:scale-[0.985] focus-visible:outline-brand-500",
+  ghost: "text-brand-800 hover:bg-brand-50 focus-visible:outline-brand-500",
+  danger:
+    "bg-clay-600 text-white shadow-sm hover:bg-clay-700 active:scale-[0.985] focus-visible:outline-clay-600 disabled:bg-clay-300",
+  success:
+    "bg-brand-600 text-white shadow-glow hover:bg-brand-700 active:scale-[0.985] focus-visible:outline-brand-600 disabled:bg-brand-300",
 };
 
 const sizes: Record<Size, string> = {
-  sm: "h-9 px-3 text-sm",
-  md: "h-11 px-4 text-sm",
-  lg: "h-12 px-6 text-base",
+  sm: "h-9 px-4 text-xs",
+  md: "h-11 px-5 text-sm",
+  lg: "h-12 px-7 text-[15px]",
 };
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -36,7 +40,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
     <button
       ref={ref}
       className={cn(
-        "inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed",
+        "inline-flex items-center justify-center gap-2 rounded-full font-medium tracking-[-0.01em] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:active:scale-100",
         variants[variant],
         sizes[size],
         fullWidth && "w-full",
@@ -49,7 +53,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       {loading && (
         <span
           aria-hidden
-          className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent"
+          className="h-4 w-4 animate-spin rounded-full border-2 border-current/40 border-t-current"
         />
       )}
       {children}

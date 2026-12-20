@@ -2,7 +2,7 @@ import { Badge } from "./badge";
 import type { OrderStatus } from "@/lib/types";
 import { statusLabel } from "@/lib/order-status";
 
-const tones: Record<OrderStatus, "neutral" | "success" | "warning" | "danger" | "info" | "purple"> = {
+const tones: Record<OrderStatus, "neutral" | "success" | "warning" | "danger" | "info" | "clay"> = {
   CREATED: "neutral",
   READY: "info",
   PAYMENT_PENDING: "warning",
@@ -11,8 +11,8 @@ const tones: Record<OrderStatus, "neutral" | "success" | "warning" | "danger" | 
   DONE: "success",
   FAILED: "danger",
   STALE: "danger",
-  REFUND_INITIATED: "purple",
-  REFUNDED: "purple",
+  REFUND_INITIATED: "clay",
+  REFUNDED: "clay",
   EXPIRED: "neutral",
   CANCELLED: "neutral",
 };

@@ -55,14 +55,14 @@ export function NeedsAttention() {
   const items = attention.data?.items ?? [];
 
   return (
-    <section aria-labelledby="attention-title" className="rounded-xl border border-amber-300 bg-amber-50/60 p-4">
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <h2 id="attention-title" className="flex items-center gap-2 font-semibold text-amber-950">
-          <AlertTriangle className="h-5 w-5 text-amber-600" aria-hidden />
+    <section aria-labelledby="attention-title" className="rounded-3xl border border-clay-200 bg-clay-50/50 p-5">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+        <h2 id="attention-title" className="flex items-center gap-2 font-display text-lg font-semibold tracking-tight text-clay-900">
+          <AlertTriangle className="h-5 w-5 text-clay-600" aria-hidden />
           Needs attention
           {items.length > 0 && <Badge tone="warning">{items.length}</Badge>}
         </h2>
-        <span className="text-xs text-amber-800">Refreshes every 20s</span>
+        <span className="text-xs text-clay-700">Refreshes every 20s</span>
       </div>
 
       {attention.isLoading && (
@@ -73,7 +73,7 @@ export function NeedsAttention() {
       )}
 
       {attention.isError && (
-        <div className="flex items-center justify-between rounded-lg bg-white p-3 text-sm text-red-700">
+        <div className="flex items-center justify-between rounded-2xl bg-white p-4 text-sm text-clay-700">
           Could not load the attention list.
           <Button size="sm" variant="secondary" onClick={() => attention.refetch()}>
             Retry
@@ -82,14 +82,14 @@ export function NeedsAttention() {
       )}
 
       {!attention.isLoading && !attention.isError && items.length === 0 && (
-        <p className="flex items-center gap-2 rounded-lg bg-white p-3 text-sm text-emerald-700">
+        <p className="flex items-center gap-2 rounded-2xl bg-white p-4 text-sm font-medium text-brand-700">
           <CheckCircle2 className="h-4 w-4" aria-hidden /> Nothing needs attention right now.
         </p>
       )}
 
       <ul className="space-y-2">
         {items.map((item) => (
-          <li key={item.id} className="rounded-lg border border-amber-200 bg-white p-3">
+          <li key={item.id} className="rounded-2xl border border-clay-100 bg-white p-4 shadow-soft">
             <div className="flex flex-wrap items-start justify-between gap-2">
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
@@ -102,7 +102,7 @@ export function NeedsAttention() {
                   {item.minutes_since_payment !== null ? `${item.minutes_since_payment} min ago` : timeAgo(item.paid_at)}
                 </p>
                 {item.failure_reason && (
-                  <p className="mt-1 line-clamp-2 text-xs text-red-700" title={item.failure_reason}>
+                  <p className="mt-1 line-clamp-2 text-xs text-clay-700" title={item.failure_reason}>
                     {item.failure_reason}
                   </p>
                 )}

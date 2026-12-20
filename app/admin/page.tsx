@@ -25,7 +25,7 @@ function RevenueChart({ daily }: { daily: { date: string; revenue_paise: number;
         <div key={d.date} className="flex flex-1 flex-col items-center gap-1">
           <span className="text-[10px] tabular-nums text-gray-500">{d.revenue_paise ? formatRupees(d.revenue_paise) : ""}</span>
           <div
-            className="w-full rounded-t bg-brand-600 transition-all"
+            className="w-full rounded-t-lg bg-gradient-to-t from-brand-700 to-brand-400 transition-all"
             style={{ height: `${Math.max(2, (d.revenue_paise / max) * 100)}%` }}
             title={`${d.date}: ${formatRupees(d.revenue_paise)} (${d.orders} orders)`}
           />
@@ -49,7 +49,7 @@ export default function AdminOverviewPage() {
   return (
     <div className="space-y-5">
       <div className="flex items-center justify-between">
-        <h1 className="text-xl font-bold">Overview</h1>
+        <h1 className="font-display text-2xl font-semibold tracking-tight text-ink">Overview</h1>
         <Button size="sm" variant="secondary" onClick={() => overview.refetch()} loading={overview.isFetching}>
           <RefreshCw className="h-4 w-4" /> Refresh
         </Button>
@@ -70,7 +70,7 @@ export default function AdminOverviewPage() {
       {o && (
         <>
           <section aria-labelledby="revenue-title" className="space-y-3">
-            <h2 id="revenue-title" className="text-sm font-semibold uppercase tracking-wide text-gray-500">
+            <h2 id="revenue-title" className="eyebrow">
               Revenue
             </h2>
             <div className="grid gap-3 sm:grid-cols-3">
@@ -119,7 +119,7 @@ export default function AdminOverviewPage() {
           </div>
 
           <section aria-labelledby="kiosks-title" className="space-y-3">
-            <h2 id="kiosks-title" className="text-sm font-semibold uppercase tracking-wide text-gray-500">
+            <h2 id="kiosks-title" className="eyebrow">
               Kiosks
             </h2>
             {o.kiosks.length === 0 ? (

@@ -31,17 +31,17 @@ export function AccessGate({ onUnlocked }: { onUnlocked: () => void }) {
   }
 
   return (
-    <Card className="space-y-4">
-      <div className="flex items-start gap-3">
-        <span className="rounded-full bg-brand-50 p-2 text-brand-700">
+    <Card className="animate-fade-up space-y-6">
+      <div className="flex items-start gap-4">
+        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-brand-50 text-brand-700">
           <Lock className="h-5 w-5" aria-hidden />
         </span>
         <div>
-          <h2 className="font-semibold">Tester access code</h2>
-          <p className="text-sm text-gray-600">This kiosk is in a testing setup. Enter the access code to continue.</p>
+          <h2 className="font-display text-xl font-semibold tracking-tight">Tester access code</h2>
+          <p className="mt-1 text-sm leading-relaxed text-gray-600">This kiosk is in a testing setup. Enter the access code to continue.</p>
         </div>
       </div>
-      <form onSubmit={submit} className="space-y-3">
+      <form onSubmit={submit} className="space-y-4">
         <Input
           value={code}
           onChange={(e) => setCode(e.target.value)}
@@ -50,7 +50,7 @@ export function AccessGate({ onUnlocked }: { onUnlocked: () => void }) {
           autoComplete="one-time-code"
           autoFocus
         />
-        {error && <p className="text-sm text-red-600">{error}</p>}
+        {error && <p className="rounded-xl bg-clay-50 p-3 text-sm text-clay-800">{error}</p>}
         <Button type="submit" loading={busy} disabled={!code.trim()} fullWidth size="lg">
           Unlock
         </Button>

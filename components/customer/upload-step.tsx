@@ -9,6 +9,7 @@ import { api, ApiError } from "@/lib/api";
 import { errorMessage } from "@/lib/errors";
 import { formatBytes } from "@/lib/format";
 import { uploadPdf } from "@/lib/upload";
+import { PdfPreview } from "./pdf-preview";
 
 export interface UploadedOrder {
   orderId: string;
@@ -25,7 +26,7 @@ export function UploadStep({
   onAccessRequired,
 }: {
   kioskId: string;
-  onReady: (order: UploadedOrder) => void;
+  onReady: (order: UploadedOrder, file: File) => void;
   onAccessRequired: () => void;
 }) {
   const inputRef = useRef<HTMLInputElement>(null);
@@ -65,7 +66,7 @@ export function UploadStep({
       await handle.promise;
       setChecking(true);
       const { pages } = await api.fileReady(created.order_id, created.token);
-      onReady({ orderId: created.order_id, token: created.token, filename: file.name, pages });
+      onReady({ orderId: created.order_id, token: created.token, filename: file.name, pages }, file);
     } catch (e) {
       if (e instanceof ApiError && e.isAccessRequired) {
         onAccessRequired();
@@ -89,10 +90,11 @@ export function UploadStep({
   }
 
   return (
-    <Card className="space-y-5">
+    <Card className="animate-fade-up space-y-6">
       <div>
-        <h2 className="text-lg font-semibold">Upload your PDF</h2>
-        <p className="text-sm text-gray-600">One PDF, up to 20 MB. Your file is deleted after printing.</p>
+        <p className="eyebrow">Step one</p>
+        <h2 className="mt-1.5 font-display text-2xl font-semibold tracking-tight">Upload your PDF</h2>
+        <p className="mt-1.5 text-sm leading-relaxed text-gray-600">One PDF, up to 20 MB. Your file is deleted after printing.</p>
       </div>
 
       <input ref={inputRef} type="file" accept="application/pdf,.pdf" className="sr-only" onChange={pick} aria-label="Choose a PDF file" />
@@ -101,43 +103,49 @@ export function UploadStep({
         type="button"
         onClick={() => inputRef.current?.click()}
         disabled={busy}
-        className="flex w-full flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-gray-300 bg-gray-50 px-4 py-8 text-center transition-colors hover:border-brand-500 hover:bg-brand-50 disabled:opacity-60"
+        className="group flex w-full flex-col items-center justify-center gap-3 rounded-3xl border-2 border-dashed border-brand-200 bg-brand-50/40 px-5 py-10 text-center transition-all hover:border-brand-400 hover:bg-brand-50 hover:shadow-card disabled:opacity-60"
       >
-        <Upload className="h-8 w-8 text-brand-700" aria-hidden />
-        <span className="text-sm font-medium text-gray-800">{file ? "Choose a different file" : "Tap to choose a PDF"}</span>
+        <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-brand-700 shadow-soft transition-transform group-hover:-translate-y-0.5">
+          <Upload className="h-6 w-6" aria-hidden />
+        </span>
+        <span className="text-sm font-semibold text-brand-900">{file ? "Choose a different file" : "Tap to choose a PDF"}</span>
         <span className="text-xs text-gray-500">PDF only · max 20 MB</span>
       </button>
 
       {file && (
-        <div className="flex items-center gap-3 rounded-lg border border-gray-200 bg-white p-3">
-          <FileText className="h-6 w-6 shrink-0 text-brand-700" aria-hidden />
+        <div className="flex items-center gap-3 rounded-2xl border border-gray-200 bg-white p-3.5 shadow-soft">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
+            <FileText className="h-5 w-5" aria-hidden />
+          </span>
           <div className="min-w-0 flex-1">
-            <p className="truncate text-sm font-medium">{file.name}</p>
+            <p className="truncate text-sm font-semibold text-ink">{file.name}</p>
             <p className="text-xs text-gray-500">{formatBytes(file.size)}</p>
           </div>
           {!busy && (
-            <button type="button" aria-label="Remove file" onClick={() => setFile(null)} className="rounded p-1 text-gray-500 hover:bg-gray-100">
-              <X className="h-5 w-5" />
+            <button type="button" aria-label="Remove file" onClick={() => setFile(null)} className="rounded-full p-2 text-gray-400 hover:bg-brand-50 hover:text-brand-700">
+              <X className="h-4 w-4" />
             </button>
           )}
         </div>
       )}
 
+      <PdfPreview file={file} />
+
       {busy && (
-        <div className="space-y-2">
-          <div className="flex items-center justify-between text-xs text-gray-600">
+        <div className="space-y-2.5 rounded-2xl bg-brand-50/60 p-4">
+          <div className="flex items-center justify-between text-xs font-medium text-brand-900">
             <span>{checking ? "Checking your PDF…" : `Uploading… ${progress}%`}</span>
-            <button type="button" onClick={cancel} className="font-medium text-red-600 underline">
+            <button type="button" onClick={cancel} className="font-semibold text-clay-700 underline underline-offset-4">
               Cancel
             </button>
           </div>
-          <div className="h-2.5 w-full overflow-hidden rounded-full bg-gray-200" role="progressbar" aria-valuenow={checking ? 100 : progress} aria-valuemin={0} aria-valuemax={100}>
-            <div className="h-full rounded-full bg-brand-700 transition-[width] duration-200" style={{ width: `${checking ? 100 : progress}%` }} />
+          <div className="h-2 w-full overflow-hidden rounded-full bg-brand-100" role="progressbar" aria-valuenow={checking ? 100 : progress} aria-valuemin={0} aria-valuemax={100}>
+            <div className="h-full rounded-full bg-gradient-to-r from-brand-500 to-brand-700 transition-[width] duration-200" style={{ width: `${checking ? 100 : progress}%` }} />
           </div>
         </div>
       )}
 
-      {error && <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-700">{error}</p>}
+      {error && <p role="alert" className="rounded-2xl border border-clay-200 bg-clay-50 p-3.5 text-sm text-clay-800">{error}</p>}
 
       <Button onClick={upload} disabled={!file || busy} loading={busy} size="lg" fullWidth>
         Continue

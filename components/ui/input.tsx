@@ -5,7 +5,7 @@ import { forwardRef, useId, type InputHTMLAttributes, type ReactNode, type Selec
 import { cn } from "@/lib/cn";
 
 const fieldClass =
-  "w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-ink placeholder:text-gray-400 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-100 disabled:bg-gray-50 disabled:text-gray-500";
+  "w-full rounded-xl border border-gray-300 bg-white/90 px-3.5 py-2.5 text-sm text-ink shadow-soft placeholder:text-gray-400 focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-100 disabled:bg-gray-100 disabled:text-gray-500";
 
 export const Input = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputElement>>(function Input(
   { className, ...props },
@@ -18,7 +18,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaHTMLAttributes<H
   { className, ...props },
   ref,
 ) {
-  return <textarea ref={ref} className={cn(fieldClass, "min-h-24", className)} {...props} />;
+  return <textarea ref={ref} className={cn(fieldClass, "min-h-24 resize-y", className)} {...props} />;
 });
 
 export const Select = forwardRef<HTMLSelectElement, SelectHTMLAttributes<HTMLSelectElement>>(function Select(
@@ -45,14 +45,14 @@ export function Field({ label, hint, error, htmlFor, children, required }: Field
   const generated = useId();
   const id = htmlFor ?? generated;
   return (
-    <div className="space-y-1.5">
-      <label htmlFor={id} className="block text-sm font-medium text-gray-800">
+    <div className="space-y-2">
+      <label htmlFor={id} className="block text-sm font-medium text-ink">
         {label}
-        {required && <span className="ml-0.5 text-red-600">*</span>}
+        {required && <span className="ml-0.5 text-clay-600">*</span>}
       </label>
       {children}
-      {hint && !error && <p className="text-xs text-gray-500">{hint}</p>}
-      {error && <p className="text-xs text-red-600">{error}</p>}
+      {hint && !error && <p className="text-xs leading-relaxed text-gray-500">{hint}</p>}
+      {error && <p className="text-xs font-medium text-clay-700">{error}</p>}
     </div>
   );
 }

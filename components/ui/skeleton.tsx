@@ -1,15 +1,15 @@
 import { cn } from "@/lib/cn";
 
 export function Skeleton({ className }: { className?: string }) {
-  return <div aria-hidden className={cn("animate-pulse rounded-md bg-gray-200", className)} />;
+  return <div aria-hidden className={cn("animate-pulse rounded-lg bg-brand-100", className)} />;
 }
 
 export function CardSkeleton() {
   return (
-    <div className="rounded-xl border border-gray-200 bg-white p-5">
+    <div className="surface-card p-6">
       <Skeleton className="h-4 w-1/3" />
-      <Skeleton className="mt-3 h-8 w-1/2" />
-      <Skeleton className="mt-3 h-3 w-full" />
+      <Skeleton className="mt-4 h-8 w-1/2" />
+      <Skeleton className="mt-4 h-3 w-full" />
     </div>
   );
 }

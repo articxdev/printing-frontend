@@ -16,13 +16,20 @@ export function Stat({
   return (
     <div
       className={cn(
-        "rounded-xl border bg-white p-4 shadow-card",
-        tone === "danger" ? "border-red-200" : tone === "success" ? "border-emerald-200" : "border-gray-200",
+        "relative overflow-hidden rounded-3xl border bg-white p-5 shadow-card",
+        tone === "danger" ? "border-clay-200" : tone === "success" ? "border-brand-200" : "border-gray-200",
       )}
     >
-      <p className="text-xs font-medium uppercase tracking-wide text-gray-500">{label}</p>
-      <p className={cn("mt-1 text-2xl font-bold tabular-nums", tone === "danger" ? "text-red-700" : "text-ink")}>{value}</p>
-      {hint && <p className="mt-1 text-xs text-gray-500">{hint}</p>}
+      <span
+        className={cn(
+          "absolute inset-x-0 top-0 h-1",
+          tone === "danger" ? "bg-clay-500" : tone === "success" ? "bg-brand-500" : "bg-brand-200",
+        )}
+        aria-hidden
+      />
+      <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-gray-500">{label}</p>
+      <p className={cn("mt-2 font-display text-2xl font-semibold tabular-nums tracking-tight", tone === "danger" ? "text-clay-700" : "text-brand-950")}>{value}</p>
+      {hint && <p className="mt-2 text-xs leading-relaxed text-gray-500">{hint}</p>}
     </div>
   );
 }

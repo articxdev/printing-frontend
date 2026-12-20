@@ -22,7 +22,7 @@ export default function AdminKiosksPage() {
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
-        <h1 className="text-xl font-bold">Kiosks</h1>
+        <h1 className="font-display text-2xl font-semibold tracking-tight text-ink">Kiosks</h1>
         <Button size="sm" onClick={() => setCreateOpen(true)}>
           <Plus className="h-4 w-4" /> Add kiosk
         </Button>

@@ -37,7 +37,7 @@ export default function DiagnosticsPage() {
   return (
     <div className="space-y-5">
       <div className="flex items-center justify-between">
-        <h1 className="text-xl font-bold">Diagnostics</h1>
+        <h1 className="font-display text-2xl font-semibold tracking-tight text-ink">Diagnostics</h1>
         <Button size="sm" variant="secondary" onClick={() => diag.refetch()} loading={diag.isFetching}>
           <RefreshCw className="h-4 w-4" /> Refresh
         </Button>
@@ -49,7 +49,7 @@ export default function DiagnosticsPage() {
       {d && (
         <>
           {(mismatch || webhookStale || badCron.length > 0 || offlineKiosks.length > 0) && (
-            <div className="space-y-2 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800">
+            <div className="space-y-3 rounded-2xl border border-clay-200 bg-clay-50 p-5 text-sm text-clay-900">
               <p className="font-semibold">Problems detected</p>
               <ul className="list-inside list-disc space-y-1">
                 {mismatch && <li>Payment mode mismatch: the site is configured for Cashfree {envMode}, but the server is in {paymentMode} mode.</li>}
@@ -84,7 +84,7 @@ export default function DiagnosticsPage() {
                 </thead>
                 <tbody className="divide-y">
                   {Object.entries(d.cron).map(([name, c]) => (
-                    <tr key={name} className={isStale(c.last_run) ? "text-red-700" : ""}>
+                    <tr key={name} className={isStale(c.last_run) ? "text-clay-700" : ""}>
                       <td className="py-1.5 font-medium">{name}</td>
                       <td className="py-1.5">{c.last_run ? timeAgo(c.last_run) : "never"}</td>
                       <td className="py-1.5">
@@ -105,7 +105,7 @@ export default function DiagnosticsPage() {
                   {Object.entries(d.order_counts)
                     .sort((a, b) => b[1] - a[1])
                     .map(([status, count]) => (
-                      <li key={status} className="flex items-center justify-between rounded-md bg-gray-50 px-2 py-1">
+                      <li key={status} className="flex items-center justify-between rounded-xl bg-brand-50/70 px-3 py-1.5">
                         <span className="truncate text-gray-600">{status.replaceAll("_", " ")}</span>
                         <span className="font-semibold tabular-nums">{count}</span>
                       </li>
@@ -154,7 +154,7 @@ export default function DiagnosticsPage() {
                 {d.kiosks.map((k) => (
                   <li key={k.id} className="flex items-center justify-between py-2">
                     <span className="truncate">{k.name}</span>
-                    <span className={k.online ? "text-emerald-700" : "text-red-600"}>{timeAgo(k.last_heartbeat)}</span>
+                    <span className={k.online ? "font-medium text-brand-700" : "font-medium text-clay-700"}>{timeAgo(k.last_heartbeat)}</span>
                   </li>
                 ))}
                 {d.kiosks.length === 0 && <li className="py-2 text-gray-500">No kiosks.</li>}

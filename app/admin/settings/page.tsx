@@ -75,7 +75,7 @@ export default function AdminSettingsPage() {
 
   return (
     <div className="max-w-2xl space-y-4">
-      <h1 className="text-xl font-bold">Settings</h1>
+      <h1 className="font-display text-2xl font-semibold tracking-tight text-ink">Settings</h1>
 
       {settings.isError && <ErrorBanner message={errorMessage(settings.error)} onRetry={() => settings.refetch()} />}
       {settings.isLoading && <PageSpinner />}

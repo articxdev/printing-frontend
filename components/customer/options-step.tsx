@@ -14,6 +14,7 @@ import { errorMessage } from "@/lib/errors";
 import { formatRupees } from "@/lib/format";
 import { validatePageRange } from "@/lib/page-range";
 import { useDebounced } from "@/lib/use-debounce";
+import { PdfPreview } from "./pdf-preview";
 
 export interface QuoteSummary {
   copies: number;
@@ -25,10 +26,12 @@ export interface QuoteSummary {
 
 export function OptionsStep({
   order,
+  file,
   initial,
   onContinue,
 }: {
   order: { orderId: string; token: string; filename: string; pages: number };
+  file?: File | null;
   initial?: Partial<QuoteSummary>;
   onContinue: (summary: QuoteSummary) => void;
 }) {
@@ -59,19 +62,30 @@ export function OptionsStep({
   const pagesSelected = quote.data?.pages_selected;
   const readyToContinue = settled && !!quote.data && !quote.isFetching;
 
+  const optionClass = (selected: boolean) =>
+    cn(
+      "tap-target rounded-2xl border px-3 py-3 text-sm font-semibold",
+      selected
+        ? "border-brand-600 bg-brand-50 text-brand-800 shadow-soft ring-2 ring-brand-100"
+        : "border-gray-200 bg-white text-gray-700 hover:border-brand-200 hover:bg-brand-50/50",
+    );
+
   return (
-    <Card className="space-y-5">
+    <Card className="animate-fade-up space-y-6">
       <div>
-        <h2 className="text-lg font-semibold">Print options</h2>
-        <p className="text-sm text-gray-600">
-          {order.filename} · {order.pages} page{order.pages === 1 ? "" : "s"}
+        <p className="eyebrow">Step two</p>
+        <h2 className="mt-1.5 font-display text-2xl font-semibold tracking-tight">Print options</h2>
+        <p className="mt-1.5 text-sm text-gray-600">
+          <span className="font-medium text-brand-900">{order.filename}</span> · {order.pages} page{order.pages === 1 ? "" : "s"}
         </p>
       </div>
 
-      <div className="space-y-1.5">
-        <span className="text-sm font-medium text-gray-800">Copies</span>
+      <PdfPreview file={file ?? null} defaultOpen />
+
+      <div className="space-y-3">
+        <span className="text-sm font-semibold text-ink">Copies</span>
         <div className="flex items-center gap-3">
-          <Button type="button" variant="secondary" size="sm" aria-label="Fewer copies" onClick={() => setCopies((c) => Math.max(1, c - 1))} disabled={copies <= 1}>
+          <Button type="button" variant="secondary" size="sm" aria-label="Fewer copies" onClick={() => setCopies((c) => Math.max(1, c - 1))} disabled={copies <= 1} className="h-10 w-10 rounded-full p-0">
             <Minus className="h-4 w-4" />
           </Button>
           <Input
@@ -84,18 +98,18 @@ export function OptionsStep({
               const n = Number(e.target.value);
               if (Number.isFinite(n)) setCopies(Math.min(20, Math.max(1, Math.round(n))));
             }}
-            className="w-20 text-center"
+            className="w-20 text-center font-semibold tabular-nums"
           />
-          <Button type="button" variant="secondary" size="sm" aria-label="More copies" onClick={() => setCopies((c) => Math.min(20, c + 1))} disabled={copies >= 20}>
+          <Button type="button" variant="secondary" size="sm" aria-label="More copies" onClick={() => setCopies((c) => Math.min(20, c + 1))} disabled={copies >= 20} className="h-10 w-10 rounded-full p-0">
             <Plus className="h-4 w-4" />
           </Button>
           <span className="text-xs text-gray-500">max 20</span>
         </div>
       </div>
 
-      <fieldset className="space-y-1.5">
-        <legend className="text-sm font-medium text-gray-800">Colour</legend>
-        <div className="grid grid-cols-2 gap-2">
+      <fieldset className="space-y-3">
+        <legend className="text-sm font-semibold text-ink">Colour</legend>
+        <div className="grid grid-cols-2 gap-2.5">
           {[
             { value: false, label: "Black & white" },
             { value: true, label: "Colour" },
@@ -105,10 +119,7 @@ export function OptionsStep({
               type="button"
               onClick={() => setColor(opt.value)}
               aria-pressed={color === opt.value}
-              className={cn(
-                "tap-target rounded-lg border px-3 py-3 text-sm font-medium",
-                color === opt.value ? "border-brand-700 bg-brand-50 text-brand-800" : "border-gray-300 bg-white text-gray-700",
-              )}
+              className={optionClass(color === opt.value)}
             >
               {opt.label}
             </button>
@@ -116,9 +127,9 @@ export function OptionsStep({
         </div>
       </fieldset>
 
-      <fieldset className="space-y-2">
-        <legend className="text-sm font-medium text-gray-800">Pages</legend>
-        <div className="flex gap-2">
+      <fieldset className="space-y-3">
+        <legend className="text-sm font-semibold text-ink">Pages</legend>
+        <div className="flex gap-2.5">
           {[
             { value: "all" as const, label: "All pages" },
             { value: "custom" as const, label: "Custom range" },
@@ -128,10 +139,7 @@ export function OptionsStep({
               type="button"
               onClick={() => setRangeMode(opt.value)}
               aria-pressed={rangeMode === opt.value}
-              className={cn(
-                "tap-target flex-1 rounded-lg border px-3 py-2.5 text-sm font-medium",
-                rangeMode === opt.value ? "border-brand-700 bg-brand-50 text-brand-800" : "border-gray-300 bg-white text-gray-700",
-              )}
+              className={cn(optionClass(rangeMode === opt.value), "flex-1")}
             >
               {opt.label}
             </button>
@@ -146,26 +154,26 @@ export function OptionsStep({
               aria-label="Page range"
               inputMode="numeric"
             />
-            {!rangeCheck.ok && customRange.trim() !== "" && <p className="mt-1 text-xs text-red-600">{rangeCheck.error}</p>}
-            <p className="mt-1 text-xs text-gray-500">Use commas and hyphens, for example 1-3,5. Leave blank for all pages.</p>
+            {!rangeCheck.ok && customRange.trim() !== "" && <p className="mt-2 text-xs font-medium text-clay-700">{rangeCheck.error}</p>}
+            <p className="mt-2 text-xs leading-relaxed text-gray-500">Use commas and hyphens, for example 1-3,5. Leave blank for all pages.</p>
           </div>
         )}
       </fieldset>
 
-      <div className="rounded-xl border border-brand-100 bg-brand-50 p-4">
+      <div className="surface-panel p-5">
         <div className="flex items-baseline justify-between">
-          <span className="text-sm text-brand-900">Total</span>
-          <span className="text-2xl font-bold text-brand-900" aria-live="polite">
+          <span className="text-sm font-medium text-brand-900">Total</span>
+          <span className="font-display text-3xl font-semibold tracking-tight text-brand-900" aria-live="polite">
             {quote.isFetching || !settled ? <Spinner className="h-5 w-5" /> : price !== undefined ? formatRupees(price) : "—"}
           </span>
         </div>
-        <p className="mt-0.5 text-right text-xs text-brand-800">
+        <p className="mt-1 text-right text-xs text-brand-700">
           {pagesSelected !== undefined ? `${pagesSelected} page${pagesSelected === 1 ? "" : "s"} × ${copies} cop${copies === 1 ? "y" : "ies"} · ${color ? "colour" : "B&W"}` : "Price updates as you change options"}
         </p>
       </div>
 
       {quote.error && (
-        <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-700">
+        <p role="alert" className="rounded-2xl border border-clay-200 bg-clay-50 p-3.5 text-sm text-clay-800">
           {quote.error instanceof ApiError ? errorMessage(quote.error) : "Could not get a price. Please try again."}
         </p>
       )}
