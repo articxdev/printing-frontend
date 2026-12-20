@@ -23,7 +23,9 @@ const csp = [
   "frame-src 'self' blob: https://*.cashfree.com https://cashfree.com https://sdk.cashfree.com",
   "form-action 'self' https://*.cashfree.com https://cashfree.com",
   "worker-src 'self' blob:",
-  "object-src 'none'",
+  // Chrome's native PDF viewer is plugin-ish: object-src 'none' blocks the
+  // PDF preview iframe with "This content is blocked".
+  "object-src 'self' blob:",
   "base-uri 'self'",
   "frame-ancestors 'none'",
 ].join("; ");
