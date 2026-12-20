@@ -9,17 +9,22 @@ const isDev = process.env.NODE_ENV !== "production";
 
 // Cashfree checkout is loaded from their CDN and opens its own frames/requests.
 // Supabase Storage is contacted directly for the signed PDF upload.
+// Cashfree's documented CSP needs: script-src sdk.cashfree.com; frame-src
+// sdk/api/sandbox/payments/payments-test.cashfree.com; connect-src api.cashfree.com.
+// Their checkout also POSTs a form to sandbox.cashfree.com, so form-action must
+// allow Cashfree too (otherwise the checkout modal stays blank).
 const csp = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline' https://sdk.cashfree.com${isDev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob: https://*.cashfree.com https://*.supabase.co",
+  "img-src 'self' data: blob: https://*.cashfree.com https://cashfree.com https://*.supabase.co",
   "font-src 'self' data:",
-  "connect-src 'self' https://*.supabase.co https://*.cashfree.com https://sandbox.cashfree.com https://api.cashfree.com",
-  "frame-src 'self' https://*.cashfree.com https://sdk.cashfree.com",
+  "connect-src 'self' https://*.supabase.co https://*.cashfree.com https://cashfree.com https://sandbox.cashfree.com https://api.cashfree.com",
+  "frame-src 'self' https://*.cashfree.com https://cashfree.com https://sdk.cashfree.com",
+  "form-action 'self' https://*.cashfree.com https://cashfree.com",
+  "worker-src 'self' blob:",
   "object-src 'none'",
   "base-uri 'self'",
-  "form-action 'self'",
   "frame-ancestors 'none'",
 ].join("; ");
 
