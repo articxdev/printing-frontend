@@ -12,7 +12,7 @@ test.describe("customer flow", () => {
   test.skip(!kioskId, "Set E2E_BASE_URL and E2E_KIOSK_ID to run against a deployed preview");
 
   test("upload, choose options, verify the quote, stop at payment", async ({ page }) => {
-    await page.goto(`/k/${kioskId}`);
+    await page.goto(`/machine/${kioskId}`);
 
     await expect(page.getByRole("heading", { name: /upload your pdf/i })).toBeVisible();
     await page.getByLabel(/choose a pdf/i).setInputFiles({

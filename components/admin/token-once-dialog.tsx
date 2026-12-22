@@ -21,7 +21,7 @@ export function TokenOnceDialog({
   kioskName?: string;
   onClose: () => void;
 }) {
-  const kioskUrl = typeof window !== "undefined" ? `${window.location.origin}/k/${kioskId}` : `/k/${kioskId}`;
+  const kioskUrl = typeof window !== "undefined" ? `${window.location.origin}/machine/${kioskId}` : `/machine/${kioskId}`;
   return (
     <Modal
       open={open}

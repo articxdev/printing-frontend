@@ -25,7 +25,7 @@ function AdminFooter() {
   const health = useQuery({ queryKey: ["health"], queryFn: api.getHealth, staleTime: 60_000, retry: false });
   return (
     <footer className="flex flex-wrap items-center gap-x-5 gap-y-1 px-4 pb-8 pt-2 text-xs text-gray-400 lg:px-10">
-      <span>Print Kiosk Admin</span>
+      <span>CtrlP Admin</span>
       <span>API v{health.data?.version ?? "…"}</span>
       <span>Build {process.env.NEXT_PUBLIC_GIT_COMMIT || "local"}</span>
       {health.data && (
@@ -99,8 +99,8 @@ export function AdminShell({ children }: { children: ReactNode }) {
           <div aria-hidden className="pointer-events-none absolute -bottom-28 -left-16 h-64 w-64 rounded-full bg-brand-400/20 blur-3xl" />
           <div aria-hidden className="pointer-events-none absolute -right-20 -top-20 h-56 w-56 rounded-full bg-brand-300/10 blur-3xl" />
           <Link href="/admin" className="relative mb-8 flex items-center gap-3 px-2 font-semibold">
-            <span className="brand-mark flex h-9 w-9 text-xs font-bold ring-1 ring-white/20">PK</span>
-            <span className="font-display tracking-tight text-white">Print Kiosk</span>
+            <span className="brand-mark flex h-9 w-9 text-xs font-bold ring-1 ring-white/20">CP</span>
+            <span className="font-display tracking-tight text-white">CtrlP</span>
           </Link>
           <p className="eyebrow relative mb-2 px-4 text-brand-300/70">Workspace</p>
           {nav}
@@ -119,7 +119,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
         <div className="min-w-0 flex-1">
           <header className="glass-header sticky top-0 z-30 flex items-center justify-between px-5 py-3.5 lg:hidden">
             <Link href="/admin" className="flex items-center gap-2.5 font-semibold">
-              <span className="brand-mark flex h-8 w-8 text-xs font-bold">PK</span>
+              <span className="brand-mark flex h-8 w-8 text-xs font-bold">CP</span>
               <span className="font-display tracking-tight">Admin</span>
             </Link>
             <button type="button" onClick={() => setMenuOpen((v) => !v)} aria-label="Toggle menu" aria-expanded={menuOpen} className="rounded-full p-2 text-brand-800 hover:bg-brand-50">

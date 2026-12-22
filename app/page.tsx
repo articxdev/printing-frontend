@@ -10,9 +10,9 @@ export default function HomePage() {
 
       <div className="relative w-full max-w-md animate-fade-up">
         <div className="mb-8 flex items-center gap-3">
-          <span className="brand-mark flex h-11 w-11 text-sm font-bold tracking-tight">PK</span>
+          <span className="brand-mark flex h-11 w-11 text-sm font-bold tracking-tight">CP</span>
           <div>
-            <p className="font-display text-lg font-semibold leading-tight tracking-tight text-ink">Print Kiosk</p>
+            <p className="font-display text-lg font-semibold leading-tight tracking-tight text-ink">CtrlP</p>
             <p className="eyebrow mt-1">Print · Pay · Collect</p>
           </div>
           <Leaf className="ml-auto h-5 w-5 text-brand-400" aria-hidden />

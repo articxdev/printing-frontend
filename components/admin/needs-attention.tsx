@@ -93,7 +93,7 @@ export function NeedsAttention() {
             <div className="flex flex-wrap items-start justify-between gap-2">
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="font-mono text-sm font-semibold">{item.id}</span>
+                  <span className="selectable font-mono text-sm font-semibold">{item.id}</span>
                   <StatusBadge status={item.status} />
                   <Badge tone="warning">{REASONS[item.reason] ?? item.reason}</Badge>
                 </div>

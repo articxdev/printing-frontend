@@ -4,7 +4,7 @@ import "./globals.css";
 import { Providers } from "./providers";
 
 export const metadata: Metadata = {
-  title: { default: "Print Kiosk", template: "%s · Print Kiosk" },
+  title: { default: "CtrlP", template: "%s · CtrlP" },
   description: "Upload a PDF, pay, and print it at the kiosk.",
 };
 

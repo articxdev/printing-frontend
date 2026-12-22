@@ -50,7 +50,7 @@ function LoginForm() {
 
       <Card className="relative w-full max-w-sm animate-fade-up space-y-6 p-8">
         <div className="text-center">
-          <span className="brand-mark mx-auto mb-4 flex h-14 w-14 text-base font-bold">PK</span>
+          <span className="brand-mark mx-auto mb-4 flex h-14 w-14 text-base font-bold">CP</span>
           <div className="flex items-center justify-center gap-2">
             <h1 className="font-display text-2xl font-semibold tracking-tight">Staff sign in</h1>
             <Leaf className="h-4 w-4 text-brand-400" aria-hidden />

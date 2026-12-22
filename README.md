@@ -1,8 +1,8 @@
-# Print Kiosk Frontend
+# CtrlP Frontend
 
 Next.js (App Router) + TypeScript + Tailwind web app for the pay-to-print kiosk:
 
-- **Customer flow** (`/k/[kioskId]`): kiosk status, tester access gate, PDF upload to Supabase Storage, print options with a live server quote, terms gate and Cashfree checkout.
+- **Customer flow** (`/machine/[kioskId]`): kiosk status, tester access gate, PDF upload to Supabase Storage, print options with a live server quote, terms gate and Cashfree checkout.
 - **Order status** (`/order/[orderId]?token=…`): polling stepper (payment → queue → printing → done), problem states that point to support (never an automatic refund), refund status text.
 - **Admin dashboard** (`/admin`): login, overview, Needs Attention, orders, refunds, kiosks + QR codes, settings, diagnostics.
 
@@ -77,10 +77,10 @@ E2E_BASE_URL=https://preview.example.com E2E_KIOSK_ID=kiosk-abc123 npx playwrigh
 
 ## Manual test script (deployed, Cashfree sandbox)
 
-1. **Happy path**: open `/k/<kioskId>` on a phone, upload a 2-page PDF, choose 2 copies B&W, page range `1`, check the quote updates, accept the terms, Pay. In the Cashfree popup use UPI `testsuccess@gocash`. The order page should show payment confirmed → queue → printing → done (the Pi prints), then collect the pages.
+1. **Happy path**: open `/machine/<kioskId>` on a phone, upload a 2-page PDF, choose 2 copies B&W, page range `1`, check the quote updates, accept the terms, Pay. In the Cashfree popup use UPI `testsuccess@gocash`. The order page should show payment confirmed → queue → printing → done (the Pi prints), then collect the pages.
 2. **Failed payment**: repeat with `testfailure@gocash`. The kiosk should not print; the order page must not claim success.
 3. **Closed popup / closed tab**: open checkout, close it, reopen the order link from the same tab. The order page should show the real status and keep polling. If the payment actually succeeded, reconcile should move it to QUEUED within a few minutes.
-4. **Kiosk offline**: stop the Pi agent, refresh `/k/<id>`. Ordering must be blocked with a friendly offline message.
+4. **Kiosk offline**: stop the Pi agent, refresh `/machine/<id>`. Ordering must be blocked with a friendly offline message.
 5. **Admin refund**: pay an order, unplug the printer so the job fails, open `/admin` → Needs Attention → Refund. Enter an amount and a required reason, review the confirmation, confirm once. The order should become REFUND_INITIATED and later REFUNDED when Cashfree reports success.
 6. **Admin auth**: open `/admin` in a private window → redirect to login. Wrong password shows a generic error. After sign-in, the session survives a reload but not a cookie reset.
 7. **Diagnostics**: confirm payment mode, webhook log, cron health and kiosk heartbeats update while an order is paid.

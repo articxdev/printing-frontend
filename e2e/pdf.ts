@@ -1,7 +1,7 @@
 // Builds a tiny but structurally valid one-page PDF at runtime, so no binary
 // fixture has to live in the repository.
 export function samplePdf(): Buffer {
-  const stream = "BT /F1 24 Tf 72 720 Td (Print Kiosk test page) Tj ET";
+  const stream = "BT /F1 24 Tf 72 720 Td (CtrlP test page) Tj ET";
   const objects = [
     "<< /Type /Catalog /Pages 2 0 R >>",
     "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",

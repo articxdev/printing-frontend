@@ -95,8 +95,8 @@ export default function KioskPage() {
       <header className="glass-header sticky top-0 z-40">
         <div className="mx-auto flex max-w-md items-center justify-between px-5 py-3.5">
           <Link href="/" className="flex items-center gap-2.5 font-semibold">
-            <span className="brand-mark flex h-8 w-8 text-xs font-bold">PK</span>
-            <span className="font-display tracking-tight text-ink">Print Kiosk</span>
+            <span className="brand-mark flex h-8 w-8 text-xs font-bold">CP</span>
+            <span className="font-display tracking-tight text-ink">CtrlP</span>
           </Link>
           <span className="max-w-[45%] truncate rounded-full bg-brand-50 px-3 py-1 text-xs font-medium text-brand-800">
             {status.data?.name ?? "Kiosk"}

@@ -8,7 +8,7 @@ export function LegalPage({ title, children }: { title: string; children: ReactN
       <div className="relative">
         <Link href="/" className="quiet-link text-sm">← Back</Link>
         <div className="surface-card mt-5 p-8">
-          <p className="eyebrow">Print Kiosk</p>
+          <p className="eyebrow">CtrlP</p>
           <h1 className="mt-2 font-display text-3xl font-semibold tracking-tight text-ink">{title}</h1>
           <p className="mt-4 rounded-2xl border border-amber-200 bg-amber-50/70 p-4 text-xs leading-relaxed text-amber-900">
             Placeholder text for development. Have a lawyer review this before taking real payments.

@@ -100,7 +100,7 @@ export function KioskDetailDialog({ kioskId, onClose }: { kioskId: string | null
                 {k.recent_orders.map((o) => (
                   <li key={o.id} className="flex items-center justify-between gap-2 p-2.5">
                     <div className="min-w-0">
-                      <p className="truncate font-mono text-xs">{o.id}</p>
+                      <p className="selectable truncate font-mono text-xs">{o.id}</p>
                       <p className="text-xs text-gray-500">
                         {formatRupees(o.amount_paise)} · {formatDateTime(o.created_at)}
                       </p>

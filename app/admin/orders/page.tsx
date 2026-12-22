@@ -142,7 +142,7 @@ export default function AdminOrdersPage() {
               <tbody className="divide-y">
                 {orders.data.items.map((o) => (
                   <tr key={o.id} className="transition-colors hover:bg-brand-50/60">
-                    <td className="px-4 py-2.5 font-mono text-xs">{o.id}</td>
+                    <td className="selectable px-4 py-2.5 font-mono text-xs">{o.id}</td>
                     <td className="px-4 py-2.5"><StatusBadge status={o.status} /></td>
                     <td className="hidden px-4 py-2.5 text-gray-600 md:table-cell">{o.kiosk_id}</td>
                     <td className="px-4 py-2.5 text-right tabular-nums">{formatRupees(o.amount_paise)}</td>

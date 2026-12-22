@@ -69,10 +69,10 @@ function OrderView() {
       <header className="glass-header sticky top-0 z-40">
         <div className="mx-auto flex max-w-md items-center justify-between px-5 py-3.5">
           <Link href="/" className="flex items-center gap-2.5 font-semibold">
-            <span className="brand-mark flex h-8 w-8 text-xs font-bold">PK</span>
-            <span className="font-display tracking-tight text-ink">Print Kiosk</span>
+            <span className="brand-mark flex h-8 w-8 text-xs font-bold">CP</span>
+            <span className="font-display tracking-tight text-ink">CtrlP</span>
           </Link>
-          <span className="max-w-[45%] truncate rounded-full bg-brand-50 px-3 py-1 font-mono text-[11px] text-brand-800">{orderId}</span>
+          <span className="selectable max-w-[45%] truncate rounded-full bg-brand-50 px-3 py-1 font-mono text-[11px] text-brand-800">{orderId}</span>
         </div>
       </header>
 
@@ -214,7 +214,7 @@ function OrderView() {
                 <div className="flex justify-between py-3">
                   <dt className="text-gray-500">Order ID</dt>
                   <dd className="flex items-center gap-2">
-                    <span className="font-mono text-xs text-ink">{orderId}</span>
+                    <span className="selectable font-mono text-xs text-ink">{orderId}</span>
                     <CopyButton value={orderId} label="Copy" />
                   </dd>
                 </div>

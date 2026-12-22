@@ -16,7 +16,7 @@
   }
 
   body {
-    @apply bg-paper text-ink antialiased;
+    @apply bg-paper text-ink antialiased select-none;
     /* Warm cream canvas with two soft, out-of-focus green fields and a fine paper grain. */
     background-image:
       radial-gradient(58rem 34rem at 88% -12%, rgba(143, 184, 144, 0.22), transparent 62%),
@@ -29,6 +29,16 @@
   ::selection {
     background-color: theme("colors.brand.200");
     color: theme("colors.brand.950");
+  }
+
+  /* The site is copy/select-locked, except form fields (you must be able to
+     edit them) and elements explicitly marked .selectable (order IDs). */
+  input,
+  textarea,
+  select,
+  .selectable {
+    -webkit-user-select: text;
+    user-select: text;
   }
 
   button,
