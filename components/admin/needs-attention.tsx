@@ -55,9 +55,9 @@ export function NeedsAttention() {
   const items = attention.data?.items ?? [];
 
   return (
-    <section aria-labelledby="attention-title" className="rounded-3xl border border-clay-200 bg-clay-50/50 p-5">
+    <section aria-labelledby="attention-title" className="rounded-xl border border-clay-200 bg-clay-50 p-5">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-        <h2 id="attention-title" className="flex items-center gap-2 font-display text-lg font-semibold tracking-tight text-clay-900">
+        <h2 id="attention-title" className="flex items-center gap-2 text-base font-semibold tracking-tight text-clay-900">
           <AlertTriangle className="h-5 w-5 text-clay-600" aria-hidden />
           Needs attention
           {items.length > 0 && <Badge tone="warning">{items.length}</Badge>}
@@ -89,7 +89,7 @@ export function NeedsAttention() {
 
       <ul className="space-y-2">
         {items.map((item) => (
-          <li key={item.id} className="rounded-2xl border border-clay-100 bg-white p-4 shadow-soft">
+          <li key={item.id} className="rounded-lg border border-clay-200 bg-sheet p-4">
             <div className="flex flex-wrap items-start justify-between gap-2">
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">

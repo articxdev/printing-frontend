@@ -103,7 +103,7 @@ export function OrderDrawer({ orderId, onClose }: { orderId: string | null; onCl
               <ol className="space-y-2 border-l border-gray-200 pl-4">
                 {o.events.map((e) => (
                   <li key={e.id} className="relative">
-                    <span className="absolute -left-[21px] top-1.5 h-2.5 w-2.5 rounded-full bg-brand-600 ring-4 ring-brand-100" aria-hidden />
+                    <span className="absolute -left-[21px] top-1.5 h-2 w-2 rounded-full bg-ink" aria-hidden />
                     <p className="font-medium text-gray-800">
                       {e.type}
                       {e.from && e.to && (

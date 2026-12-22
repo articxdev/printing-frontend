@@ -37,7 +37,7 @@ export default function DiagnosticsPage() {
   return (
     <div className="space-y-5">
       <div className="flex items-center justify-between">
-        <h1 className="font-display text-2xl font-semibold tracking-tight text-ink">Diagnostics</h1>
+        <h1 className="text-xl font-semibold tracking-[-0.02em] text-ink">Diagnostics</h1>
         <Button size="sm" variant="secondary" onClick={() => diag.refetch()} loading={diag.isFetching}>
           <RefreshCw className="h-4 w-4" /> Refresh
         </Button>

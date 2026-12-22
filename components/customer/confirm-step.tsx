@@ -62,13 +62,13 @@ export function ConfirmStep({
 
   return (
     <Card className="animate-fade-up space-y-6">
-      <div>
-        <p className="eyebrow">Almost done</p>
-        <h2 className="mt-1.5 font-display text-2xl font-semibold tracking-tight">Review and pay</h2>
+      <div className="border-b border-gray-200/80 pb-5">
+        <p className="eyebrow">03 / Payment</p>
+        <h2 className="mt-1.5 text-[1.6rem] font-semibold leading-tight tracking-[-0.03em] text-pine-900">Review and pay</h2>
         <p className="mt-1.5 text-sm text-gray-600">Check the details before paying.</p>
       </div>
 
-      <dl className="divide-y divide-gray-100 overflow-hidden rounded-2xl border border-gray-200 text-sm">
+      <dl className="divide-y divide-gray-200 border-y border-gray-200 text-sm">
         {[
           ["File", filename],
           ["Pages in file", String(pages)],
@@ -82,13 +82,13 @@ export function ConfirmStep({
             <dd className="max-w-[60%] truncate text-right font-semibold text-ink">{value}</dd>
           </div>
         ))}
-        <div className="flex items-baseline justify-between gap-4 bg-brand-50 px-4 py-4">
-          <dt className="font-semibold text-brand-900">Amount to pay</dt>
-          <dd className="font-display text-2xl font-semibold text-brand-900">{formatRupees(quote.amountPaise)}</dd>
+        <div className="flex items-baseline justify-between gap-4 bg-pine-900 px-4 py-4 text-white">
+          <dt className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-300">Amount to pay</dt>
+          <dd className="text-2xl font-semibold tabular tracking-[-0.04em]">{formatRupees(quote.amountPaise)}</dd>
         </div>
       </dl>
 
-      <label className="flex cursor-pointer items-start gap-3 rounded-2xl bg-gray-50/70 p-4 text-sm leading-relaxed">
+      <label className="flex cursor-pointer items-start gap-3 text-sm leading-relaxed">
         <input
           type="checkbox"
           checked={terms}
@@ -106,25 +106,27 @@ export function ConfirmStep({
       <PaymentHint />
 
       {paymentMode && !matches && (
-        <p role="alert" className="rounded-2xl border border-clay-200 bg-clay-50 p-3.5 text-sm text-clay-800">
+        <p role="alert" className="rounded-lg border border-clay-200 bg-clay-50 p-3.5 text-sm text-clay-800">
           {modeMismatchMessage(paymentMode, envMode)}
         </p>
       )}
-      {error && <p role="alert" className="rounded-2xl border border-clay-200 bg-clay-50 p-3.5 text-sm text-clay-800">{error}</p>}
+      {error && <p role="alert" className="rounded-lg border border-clay-200 bg-clay-50 p-3.5 text-sm text-clay-800">{error}</p>}
 
-      <div className="flex flex-col-reverse gap-3 sm:flex-row">
-        <Button variant="secondary" size="lg" onClick={onBack} disabled={paying} className="sm:flex-1">
-          Back
-        </Button>
-        <Button
-          size="lg"
-          onClick={pay}
-          loading={paying}
-          disabled={!payEnabled}
-          className="sm:flex-[2]"
-        >
-          {quote.amountPaise >= 0 ? `Pay ${formatRupees(quote.amountPaise)}` : "Pay"}
-        </Button>
+      <div className="sticky bottom-3 z-20 -mx-1 rounded-lg border border-gray-300 bg-sheet/90 p-2 shadow-lift backdrop-blur-xl sm:static sm:mx-0 sm:border-0 sm:bg-transparent sm:p-0 sm:shadow-none">
+        <div className="flex flex-col-reverse gap-2 sm:flex-row">
+          <Button variant="secondary" size="lg" onClick={onBack} disabled={paying} className="sm:flex-1">
+            Back
+          </Button>
+          <Button
+            size="lg"
+            onClick={pay}
+            loading={paying}
+            disabled={!payEnabled}
+            className="sm:flex-[2]"
+          >
+            {quote.amountPaise >= 0 ? `Pay ${formatRupees(quote.amountPaise)}` : "Pay"}
+          </Button>
+        </div>
       </div>
       <p className="text-center text-xs leading-relaxed text-gray-500">Payment opens in a secure Cashfree window. Your order page updates automatically.</p>
     </Card>

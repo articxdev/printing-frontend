@@ -72,7 +72,7 @@ export default function AdminOrdersPage() {
 
   return (
     <div className="space-y-4">
-      <h1 className="font-display text-2xl font-semibold tracking-tight text-ink">Orders</h1>
+      <h1 className="text-xl font-semibold tracking-[-0.02em] text-ink">Orders</h1>
 
       <Card>
         <form onSubmit={apply} className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">

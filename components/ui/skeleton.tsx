@@ -1,14 +1,14 @@
 import { cn } from "@/lib/cn";
 
 export function Skeleton({ className }: { className?: string }) {
-  return <div aria-hidden className={cn("animate-pulse rounded-lg bg-brand-100", className)} />;
+  return <div aria-hidden className={cn("animate-pulse rounded bg-gray-200", className)} />;
 }
 
 export function CardSkeleton() {
   return (
-    <div className="surface-card p-6">
-      <Skeleton className="h-4 w-1/3" />
-      <Skeleton className="mt-4 h-8 w-1/2" />
+    <div className="surface-card p-5 sm:p-7">
+      <Skeleton className="h-3 w-1/3" />
+      <Skeleton className="mt-4 h-7 w-1/2" />
       <Skeleton className="mt-4 h-3 w-full" />
     </div>
   );

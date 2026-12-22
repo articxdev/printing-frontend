@@ -50,7 +50,7 @@ export function PdfPreview({ file, defaultOpen = false }: { file: File | null; d
         <iframe
           src={url}
           title="PDF preview"
-          className="h-80 w-full rounded-lg border border-gray-200 bg-white sm:h-96"
+          className="h-80 w-full rounded-lg border border-gray-200 bg-gray-50 sm:h-96"
         />
       )}
       {open && (

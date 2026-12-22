@@ -67,21 +67,24 @@ function OrderView() {
     <div className="min-h-dvh">
       <TestModeBanner />
       <header className="glass-header sticky top-0 z-40">
-        <div className="mx-auto flex max-w-md items-center justify-between px-5 py-3.5">
-          <Link href="/" className="flex items-center gap-2.5 font-semibold">
-            <span className="brand-mark flex h-8 w-8 text-xs font-bold">CP</span>
-            <span className="font-display tracking-tight text-ink">CtrlP</span>
+        <div className="mx-auto flex h-16 max-w-md items-center justify-between px-5">
+          <Link href="/" className="flex items-center gap-2.5">
+            <span className="brand-mark h-9 w-9 text-xs font-bold tracking-tight">CP</span>
+            <span className="text-[15px] font-semibold tracking-tight text-pine-900">CtrlP</span>
           </Link>
-          <span className="selectable max-w-[45%] truncate rounded-full bg-brand-50 px-3 py-1 font-mono text-[11px] text-brand-800">{orderId}</span>
+          <div className="flex min-w-0 items-center gap-3">
+            <span className="h-4 w-px bg-gray-300" aria-hidden />
+            <span className="selectable max-w-[42vw] truncate font-mono text-[11px] text-gray-600">{orderId}</span>
+          </div>
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-md animate-fade-up space-y-4 px-4 py-6 pb-20">
+      <main className="mx-auto w-full max-w-md animate-fade-up space-y-5 px-5 py-7 pb-20 sm:px-4">
         {!online && <ErrorBanner message="You are offline. We will keep trying to reconnect." />}
 
         {!token && (
           <Card>
-            <h1 className="font-display text-xl font-semibold tracking-tight">Order link incomplete</h1>
+            <h1 className="text-lg font-semibold tracking-tight">Order link incomplete</h1>
             <p className="mt-2 text-sm leading-relaxed text-gray-600">
               We could not find the secure token for this order in this tab. Scan the kiosk QR code again or open the link you
               were given.
@@ -93,7 +96,7 @@ function OrderView() {
 
         {token && notFound && (
           <Card className="space-y-3">
-            <h1 className="font-display text-xl font-semibold tracking-tight">Order not found</h1>
+            <h1 className="text-lg font-semibold tracking-tight">Order not found</h1>
             <p className="text-sm leading-relaxed text-gray-600">This order does not exist, or the link is no longer valid.</p>
             <p className="text-sm text-gray-600">
               Support: <span className="font-semibold text-brand-900">{support}</span>
@@ -108,10 +111,10 @@ function OrderView() {
         {data && (
           <>
             <Card className="space-y-5">
-              <div className="flex items-start justify-between gap-3">
+              <div className="flex items-start justify-between gap-3 border-b border-gray-200/80 pb-5">
                 <div>
                   <p className="eyebrow">Order status</p>
-                  <h1 className="mt-1.5 font-display text-2xl font-semibold tracking-tight text-ink">{statusLabel(data.status)}</h1>
+                  <h1 className="mt-1.5 text-2xl font-semibold tracking-[-0.03em] text-pine-900">{statusLabel(data.status)}</h1>
                 </div>
                 <Badge
                   tone={
@@ -131,7 +134,7 @@ function OrderView() {
               </div>
 
               {data.status === "DONE" && (
-                <div className="flex items-start gap-3 rounded-2xl border border-brand-200 bg-gradient-to-br from-brand-50 to-white p-4 text-brand-900">
+                <div className="flex items-start gap-3 rounded-lg border border-brand-200 bg-brand-50 p-4 text-brand-900">
                   <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-brand-600" aria-hidden />
                   <div>
                     <p className="font-semibold">Your pages are ready</p>
@@ -141,7 +144,7 @@ function OrderView() {
               )}
 
               {isProblem(data.status) && (
-                <div className="space-y-3 rounded-2xl border border-clay-200 bg-clay-50 p-4 text-clay-900">
+                <div className="space-y-3 rounded-lg border border-clay-200 bg-clay-50 p-4 text-clay-900">
                   <div className="flex items-start gap-3">
                     <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-clay-600" aria-hidden />
                     <p className="text-sm font-semibold">{PROBLEM_MESSAGE}</p>
@@ -154,7 +157,7 @@ function OrderView() {
               )}
 
               {(data.status === "REFUND_INITIATED" || data.status === "REFUNDED") && (
-                <div className="rounded-2xl border border-clay-200 bg-clay-50 p-4 text-sm text-clay-900">
+                <div className="rounded-lg border border-clay-200 bg-clay-50 p-4 text-sm text-clay-900">
                   <p className="font-semibold">{data.message}</p>
                   {data.refund_status && <p className="mt-1.5">Refund status: {data.refund_status}</p>}
                   <p className="mt-1.5 leading-relaxed">Refunds go back to the original payment method and can take several business days.</p>
@@ -162,14 +165,14 @@ function OrderView() {
               )}
 
               {(data.status === "EXPIRED" || data.status === "CANCELLED") && (
-                <div className="rounded-2xl bg-gray-100 p-4 text-sm text-gray-700">
+                <div className="rounded-lg bg-gray-100 p-4 text-sm text-gray-700">
                   <p>{data.message}</p>
                   {data.status === "CANCELLED" && <p className="mt-1.5">If money was deducted, contact support with your order ID.</p>}
                 </div>
               )}
 
               {data.status === "PAYMENT_PENDING" && (
-                <div className="space-y-2.5 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
+                <div className="space-y-2.5 rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
                   <p className="flex items-center gap-2 font-semibold">
                     <Clock className="h-4 w-4 animate-pulse" aria-hidden />
                     Confirming your payment…
@@ -191,8 +194,8 @@ function OrderView() {
               )}
 
               {data.queue_position !== null && data.status === "QUEUED" && (
-                <p className="rounded-2xl border border-brand-100 bg-brand-50 p-4 text-sm text-brand-900">
-                  You are position <span className="font-display text-lg font-semibold">{data.queue_position}</span> in the queue.
+                <p className="rounded-lg border border-brand-100 bg-brand-50 p-4 text-sm text-brand-900">
+                  You are position <span className="text-base font-semibold tabular">{data.queue_position}</span> in the queue.
                 </p>
               )}
 

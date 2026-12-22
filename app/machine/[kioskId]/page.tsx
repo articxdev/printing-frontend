@@ -93,43 +93,44 @@ export default function KioskPage() {
     <div className="min-h-dvh">
       <TestModeBanner />
       <header className="glass-header sticky top-0 z-40">
-        <div className="mx-auto flex max-w-md items-center justify-between px-5 py-3.5">
-          <Link href="/" className="flex items-center gap-2.5 font-semibold">
-            <span className="brand-mark flex h-8 w-8 text-xs font-bold">CP</span>
-            <span className="font-display tracking-tight text-ink">CtrlP</span>
+        <div className="mx-auto flex h-16 max-w-md items-center justify-between px-5">
+          <Link href="/" className="flex items-center gap-2.5">
+            <span className="brand-mark h-9 w-9 text-xs font-bold tracking-tight">CP</span>
+            <span className="text-[15px] font-semibold tracking-tight text-pine-900">CtrlP</span>
           </Link>
-          <span className="max-w-[45%] truncate rounded-full bg-brand-50 px-3 py-1 text-xs font-medium text-brand-800">
-            {status.data?.name ?? "Kiosk"}
-          </span>
+          <div className="flex min-w-0 items-center gap-3">
+            <span className="h-4 w-px bg-gray-300" aria-hidden />
+            <span className="max-w-[42vw] truncate text-xs font-medium text-gray-600">{status.data?.name ?? "Kiosk"}</span>
+          </div>
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-md animate-fade-up space-y-4 px-4 py-6 pb-20">
+      <main className="mx-auto w-full max-w-md animate-fade-up space-y-5 px-5 py-7 pb-24 sm:px-4">
         <KioskStatusBanner status={status.data} loading={status.isLoading} error={status.isError ? "Could not load kiosk status." : null} />
 
         {ready && !needAccess && (
-          <ol aria-label="Your progress" className="surface-panel flex items-center px-5 py-3.5">
+          <ol aria-label="Your progress" className="flex items-center gap-3">
             {FLOW_STEPS.map((s, i) => {
               const done = i < stepIndex;
               const current = i === stepIndex;
               return (
-                <li key={s.key} aria-current={current ? "step" : undefined} className="flex items-center gap-2.5 [&:not(:last-child)]:flex-1">
+                <li key={s.key} aria-current={current ? "step" : undefined} className="flex flex-1 items-center gap-2">
                   <span
                     className={
-                      "flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-bold transition-colors " +
+                      "flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold tabular transition-colors " +
                       (done
                         ? "bg-brand-600 text-white"
                         : current
-                          ? "bg-brand-600/10 text-brand-700 ring-2 ring-brand-500 ring-offset-2 ring-offset-brand-50"
-                          : "bg-gray-200/70 text-gray-500")
+                          ? "bg-pine-900 text-brand-300 ring-4 ring-brand-100"
+                          : "bg-gray-200/80 text-gray-500")
                     }
                     aria-hidden
                   >
                     {done ? <Check className="h-3.5 w-3.5" /> : i + 1}
                   </span>
-                  <span className={"text-xs font-semibold " + (current ? "text-brand-900" : done ? "text-brand-800" : "text-gray-400")}>{s.label}</span>
+                  <span className={"text-xs font-semibold " + (current ? "text-pine-900" : done ? "text-brand-800" : "text-gray-400")}>{s.label}</span>
                   {i < FLOW_STEPS.length - 1 && (
-                    <span className={"mx-1 h-px flex-1 rounded-full transition-colors " + (done ? "bg-brand-400" : "bg-gray-300/70")} aria-hidden />
+                    <span className={"mx-1 h-0.5 flex-1 rounded-full transition-colors " + (done ? "bg-brand-500" : "bg-gray-200")} aria-hidden />
                   )}
                 </li>
               );
@@ -138,8 +139,8 @@ export default function KioskPage() {
         )}
 
         {!ready && !status.isLoading && (
-          <p className="rounded-2xl border border-gray-200 bg-white/80 p-4 text-center text-sm text-gray-600">
-            Ordering is unavailable right now. Support: <span className="font-semibold text-brand-900">{supportContact}</span>
+          <p className="rounded-lg border border-gray-200 bg-sheet p-4 text-sm text-gray-600">
+            Ordering is unavailable right now. Support: <span className="font-semibold text-ink">{supportContact}</span>
           </p>
         )}
 

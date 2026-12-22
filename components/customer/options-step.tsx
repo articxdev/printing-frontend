@@ -64,28 +64,28 @@ export function OptionsStep({
 
   const optionClass = (selected: boolean) =>
     cn(
-      "tap-target rounded-2xl border px-3 py-3 text-sm font-semibold",
+      "tap-target rounded-xl border px-3 py-3 text-sm font-semibold",
       selected
-        ? "border-brand-600 bg-brand-50 text-brand-800 shadow-soft ring-2 ring-brand-100"
-        : "border-gray-200 bg-white text-gray-700 hover:border-brand-200 hover:bg-brand-50/50",
+        ? "border-brand-600 bg-brand-600 text-white shadow-glow"
+        : "border-gray-300 bg-sheet text-gray-700 hover:border-brand-400 hover:bg-brand-50/40",
     );
 
   return (
     <Card className="animate-fade-up space-y-6">
-      <div>
-        <p className="eyebrow">Step two</p>
-        <h2 className="mt-1.5 font-display text-2xl font-semibold tracking-tight">Print options</h2>
-        <p className="mt-1.5 text-sm text-gray-600">
-          <span className="font-medium text-brand-900">{order.filename}</span> · {order.pages} page{order.pages === 1 ? "" : "s"}
+      <div className="border-b border-gray-200/80 pb-5">
+        <p className="eyebrow">02 / Specification</p>
+        <h2 className="mt-1.5 text-[1.6rem] font-semibold leading-tight tracking-[-0.03em] text-pine-900">Print options</h2>
+        <p className="mt-1.5 truncate text-sm text-gray-600">
+          <span className="font-medium text-ink">{order.filename}</span> · {order.pages} page{order.pages === 1 ? "" : "s"}
         </p>
       </div>
 
       <PdfPreview file={file ?? null} defaultOpen />
 
-      <div className="space-y-3">
-        <span className="text-sm font-semibold text-ink">Copies</span>
-        <div className="flex items-center gap-3">
-          <Button type="button" variant="secondary" size="sm" aria-label="Fewer copies" onClick={() => setCopies((c) => Math.max(1, c - 1))} disabled={copies <= 1} className="h-10 w-10 rounded-full p-0">
+      <div className="flex items-center justify-between gap-3 border-b border-gray-200 pb-5">
+        <span className="text-sm font-medium text-ink">Copies</span>
+        <div className="flex items-center gap-2.5">
+          <Button type="button" variant="secondary" size="sm" aria-label="Fewer copies" onClick={() => setCopies((c) => Math.max(1, c - 1))} disabled={copies <= 1} className="h-11 w-11 rounded-lg p-0">
             <Minus className="h-4 w-4" />
           </Button>
           <Input
@@ -98,18 +98,17 @@ export function OptionsStep({
               const n = Number(e.target.value);
               if (Number.isFinite(n)) setCopies(Math.min(20, Math.max(1, Math.round(n))));
             }}
-            className="w-20 text-center font-semibold tabular-nums"
+            className="h-11 w-16 text-center font-semibold tabular"
           />
-          <Button type="button" variant="secondary" size="sm" aria-label="More copies" onClick={() => setCopies((c) => Math.min(20, c + 1))} disabled={copies >= 20} className="h-10 w-10 rounded-full p-0">
+          <Button type="button" variant="secondary" size="sm" aria-label="More copies" onClick={() => setCopies((c) => Math.min(20, c + 1))} disabled={copies >= 20} className="h-11 w-11 rounded-lg p-0">
             <Plus className="h-4 w-4" />
           </Button>
-          <span className="text-xs text-gray-500">max 20</span>
         </div>
       </div>
 
-      <fieldset className="space-y-3">
-        <legend className="text-sm font-semibold text-ink">Colour</legend>
-        <div className="grid grid-cols-2 gap-2.5">
+      <fieldset className="space-y-2.5">
+        <legend className="text-sm font-medium text-ink">Colour</legend>
+        <div className="grid grid-cols-2 gap-2">
           {[
             { value: false, label: "Black & white" },
             { value: true, label: "Colour" },
@@ -127,9 +126,9 @@ export function OptionsStep({
         </div>
       </fieldset>
 
-      <fieldset className="space-y-3">
-        <legend className="text-sm font-semibold text-ink">Pages</legend>
-        <div className="flex gap-2.5">
+      <fieldset className="space-y-2.5">
+        <legend className="text-sm font-medium text-ink">Pages</legend>
+        <div className="flex gap-2">
           {[
             { value: "all" as const, label: "All pages" },
             { value: "custom" as const, label: "Custom range" },
@@ -160,35 +159,37 @@ export function OptionsStep({
         )}
       </fieldset>
 
-      <div className="surface-panel p-5">
+      <div className="rounded-2xl bg-pine-900 px-5 py-4 text-white shadow-card">
         <div className="flex items-baseline justify-between">
-          <span className="text-sm font-medium text-brand-900">Total</span>
-          <span className="font-display text-3xl font-semibold tracking-tight text-brand-900" aria-live="polite">
+          <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-300">Total</span>
+          <span className="text-3xl font-semibold tabular tracking-[-0.04em] text-white" aria-live="polite">
             {quote.isFetching || !settled ? <Spinner className="h-5 w-5" /> : price !== undefined ? formatRupees(price) : "—"}
           </span>
         </div>
-        <p className="mt-1 text-right text-xs text-brand-700">
+        <p className="mt-1 text-right text-xs text-gray-400">
           {pagesSelected !== undefined ? `${pagesSelected} page${pagesSelected === 1 ? "" : "s"} × ${copies} cop${copies === 1 ? "y" : "ies"} · ${color ? "colour" : "B&W"}` : "Price updates as you change options"}
         </p>
       </div>
 
       {quote.error && (
-        <p role="alert" className="rounded-2xl border border-clay-200 bg-clay-50 p-3.5 text-sm text-clay-800">
+        <p role="alert" className="rounded-lg border border-clay-200 bg-clay-50 p-3.5 text-sm text-clay-800">
           {quote.error instanceof ApiError ? errorMessage(quote.error) : "Could not get a price. Please try again."}
         </p>
       )}
 
-      <Button
-        size="lg"
-        fullWidth
-        disabled={!readyToContinue}
-        onClick={() => {
-          if (price === undefined || pagesSelected === undefined) return;
-          onContinue({ copies, color, pageRange: rangeValue, pagesSelected, amountPaise: price });
-        }}
-      >
-        Continue to payment
-      </Button>
+      <div className="sticky bottom-3 z-20 -mx-1 rounded-lg border border-gray-300 bg-sheet/90 p-2 shadow-lift backdrop-blur-xl sm:static sm:mx-0 sm:border-0 sm:bg-transparent sm:p-0 sm:shadow-none">
+        <Button
+          size="lg"
+          fullWidth
+          disabled={!readyToContinue}
+          onClick={() => {
+            if (price === undefined || pagesSelected === undefined) return;
+            onContinue({ copies, color, pageRange: rangeValue, pagesSelected, amountPaise: price });
+          }}
+        >
+          Continue to payment
+        </Button>
+      </div>
     </Card>
   );
 }

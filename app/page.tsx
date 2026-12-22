@@ -1,77 +1,65 @@
 import Link from "next/link";
-import { Leaf, Printer, ScanLine, ShieldCheck, Upload, Wallet } from "lucide-react";
+import { ScanLine, ShieldCheck } from "lucide-react";
 
 export default function HomePage() {
   return (
-    <main className="relative flex min-h-dvh items-center justify-center overflow-hidden px-5 py-12">
-      {/* Soft, slow-moving organic fields behind the content. */}
-      <div aria-hidden className="organic-field -right-24 -top-28 h-80 w-80 bg-brand-200/70" />
-      <div aria-hidden className="organic-field -bottom-24 -left-24 h-96 w-96 bg-brand-100" />
-
-      <div className="relative w-full max-w-md animate-fade-up">
-        <div className="mb-8 flex items-center gap-3">
-          <span className="brand-mark flex h-11 w-11 text-sm font-bold tracking-tight">CP</span>
-          <div>
-            <p className="font-display text-lg font-semibold leading-tight tracking-tight text-ink">CtrlP</p>
-            <p className="eyebrow mt-1">Print · Pay · Collect</p>
-          </div>
-          <Leaf className="ml-auto h-5 w-5 text-brand-400" aria-hidden />
+    <div className="flex min-h-dvh flex-col px-5 py-6">
+      <header className="mx-auto flex w-full max-w-md items-center justify-between">
+        <div className="flex items-center gap-2.5">
+          <span className="brand-mark h-9 w-9 text-xs font-bold tracking-tight">CP</span>
+          <span className="text-[15px] font-semibold tracking-tight text-pine-900">CtrlP</span>
         </div>
+        <span className="rounded-full border border-brand-200 bg-brand-50 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-brand-700">
+          Print kiosk
+        </span>
+      </header>
 
-        <div className="surface-card overflow-hidden p-8">
-          <div className="mb-7 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-glow">
-            <Printer className="h-7 w-7" aria-hidden />
-          </div>
+      <main className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center py-8">
+        <section className="pine-surface relative overflow-hidden rounded-t-[2.75rem] rounded-b-3xl px-7 pb-8 pt-10 sm:px-9 sm:pt-12">
+          <div aria-hidden className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-brand-400/30 blur-3xl" />
+          <div aria-hidden className="pointer-events-none absolute -bottom-24 -left-12 h-52 w-52 rounded-full bg-brand-500/15 blur-3xl" />
 
-          <h1 className="font-display text-[2rem] font-semibold leading-[1.1] tracking-tight text-balance text-ink">
-            Printing, <span className="text-brand-700">made simple.</span>
-          </h1>
-          <p className="mt-4 text-sm leading-relaxed text-gray-600">
-            Upload a PDF, pay, and collect your printout. Scan the QR code on a kiosk to start.
-          </p>
+          <div className="relative">
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-brand-200">
+              <span className="h-1.5 w-1.5 rounded-full bg-brand-300 animate-pulse-dot" aria-hidden />
+              Print · Pay · Collect
+            </span>
 
-          <div className="surface-panel mt-7 p-5">
-            <div className="flex items-start gap-3">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-brand-700 shadow-soft">
-                <ScanLine className="h-5 w-5" aria-hidden />
-              </span>
-              <div>
-                <p className="font-semibold text-brand-950">Opening this on a kiosk?</p>
-                <p className="mt-1 text-sm leading-relaxed text-brand-800">
-                  Scan the QR code stuck on the kiosk. It opens the upload page for that printer.
-                </p>
+            <h1 className="mt-6 text-[2.15rem] font-semibold leading-[1.08] tracking-[-0.04em] text-balance text-white sm:text-[2.5rem]">
+              Print, <span className="text-brand-300">beautifully simple.</span>
+            </h1>
+            <p className="mt-4 text-sm leading-relaxed text-gray-300">
+              Upload a PDF, pay, and collect your printout at the kiosk.
+            </p>
+
+            <div className="mt-8 rounded-2xl border border-white/15 bg-white/[0.07] p-4 backdrop-blur-sm">
+              <div className="flex items-start gap-3.5">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-500 text-white shadow-glow">
+                  <ScanLine className="h-5 w-5" aria-hidden />
+                </span>
+                <div>
+                  <p className="text-sm font-semibold text-white">Scan the QR on the machine</p>
+                  <p className="mt-1 text-xs leading-relaxed text-gray-300">
+                    Every kiosk carries its own QR code. It opens the upload page for that printer.
+                  </p>
+                </div>
               </div>
             </div>
           </div>
+        </section>
 
-          <ol className="mt-8 grid grid-cols-3 gap-2 text-center" aria-label="How it works">
-            {[
-              { icon: Upload, label: "Upload" },
-              { icon: Wallet, label: "Pay" },
-              { icon: Printer, label: "Collect" },
-            ].map((s) => (
-              <li key={s.label} className="flex flex-col items-center gap-2">
-                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-brand-50 text-brand-700 ring-1 ring-brand-100">
-                  <s.icon className="h-5 w-5" aria-hidden />
-                </span>
-                <span className="text-xs font-semibold text-brand-900">{s.label}</span>
-              </li>
-            ))}
-          </ol>
-
-          <div className="mt-7 flex items-center gap-2 border-t border-gray-100 pt-5 text-xs text-gray-500">
-            <ShieldCheck className="h-4 w-4 shrink-0 text-brand-600" aria-hidden />
-            Your file is deleted automatically after printing.
-          </div>
+        <div className="mt-6 flex items-center gap-2.5 px-1 text-xs text-gray-600">
+          <ShieldCheck className="h-4 w-4 shrink-0 text-brand-600" aria-hidden />
+          Your file is deleted automatically after printing.
         </div>
 
-        <nav className="mt-7 flex flex-wrap justify-center gap-x-5 gap-y-2 text-xs">
+        <nav className="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-xs">
           <Link href="/terms" className="quiet-link">Terms</Link>
           <Link href="/privacy" className="quiet-link">Privacy</Link>
           <Link href="/refund" className="quiet-link">Refund policy</Link>
           <Link href="/admin" className="quiet-link">Staff</Link>
         </nav>
-      </div>
-    </main>
+      </main>
+    </div>
   );
 }

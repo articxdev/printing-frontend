@@ -9,7 +9,7 @@ const tones: Record<Tone, string> = {
   success: "bg-brand-50 text-brand-800 border-brand-200",
   warning: "bg-amber-50 text-amber-800 border-amber-200",
   danger: "bg-clay-50 text-clay-800 border-clay-200",
-  info: "bg-brand-50 text-brand-700 border-brand-200",
+  info: "bg-brand-50 text-brand-800 border-brand-200",
   purple: "bg-clay-50 text-clay-800 border-clay-200",
   clay: "bg-clay-50 text-clay-800 border-clay-200",
 };
@@ -21,7 +21,7 @@ interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
 export function Badge({ className, tone = "neutral", ...props }: BadgeProps) {
   return (
     <span
-      className={cn("inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-semibold tracking-wide", tones[tone], className)}
+      className={cn("inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.1em]", tones[tone], className)}
       {...props}
     />
   );

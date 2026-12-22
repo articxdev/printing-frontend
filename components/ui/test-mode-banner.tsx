@@ -9,9 +9,9 @@ export function TestModeBanner() {
   const { paymentMode } = useAppConfig();
   if (paymentMode !== "test") return null;
   return (
-    <div role="status" className="flex items-center justify-center gap-2 bg-clay-600 px-4 py-1.5 text-center text-xs font-semibold tracking-wide text-white sm:text-sm">
-      <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden />
-      TEST MODE: no real money is charged
+    <div role="status" className="flex items-center justify-center gap-2 bg-clay-600 px-4 py-2 text-center text-[11px] font-semibold tracking-wide text-white sm:text-xs">
+      <AlertTriangle className="h-3.5 w-3.5 shrink-0" aria-hidden />
+      TEST MODE · No real money is charged
     </div>
   );
 }

@@ -90,10 +90,10 @@ export function UploadStep({
   }
 
   return (
-    <Card className="animate-fade-up space-y-6">
-      <div>
-        <p className="eyebrow">Step one</p>
-        <h2 className="mt-1.5 font-display text-2xl font-semibold tracking-tight">Upload your PDF</h2>
+    <Card className="animate-fade-up space-y-5">
+      <div className="border-b border-gray-200/80 pb-5">
+        <p className="eyebrow">01 / Document</p>
+        <h2 className="mt-1.5 text-[1.6rem] font-semibold leading-tight tracking-[-0.03em] text-pine-900">Upload your PDF</h2>
         <p className="mt-1.5 text-sm leading-relaxed text-gray-600">One PDF, up to 20 MB. Your file is deleted after printing.</p>
       </div>
 
@@ -103,26 +103,24 @@ export function UploadStep({
         type="button"
         onClick={() => inputRef.current?.click()}
         disabled={busy}
-        className="group flex w-full flex-col items-center justify-center gap-3 rounded-3xl border-2 border-dashed border-brand-200 bg-brand-50/40 px-5 py-10 text-center transition-all hover:border-brand-400 hover:bg-brand-50 hover:shadow-card disabled:opacity-60"
+        className="group flex w-full flex-col items-center justify-center gap-3 rounded-2xl border-2 border-dashed border-gray-300 bg-gradient-to-b from-brand-50/70 to-gray-50/60 px-5 py-10 text-center hover:border-brand-500 hover:from-brand-50 disabled:opacity-60"
       >
-        <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-brand-700 shadow-soft transition-transform group-hover:-translate-y-0.5">
-          <Upload className="h-6 w-6" aria-hidden />
+        <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-pine-900 text-brand-300 shadow-glow transition-transform group-hover:-translate-y-0.5">
+          <Upload className="h-5 w-5" aria-hidden />
         </span>
-        <span className="text-sm font-semibold text-brand-900">{file ? "Choose a different file" : "Tap to choose a PDF"}</span>
+        <span className="text-sm font-semibold text-pine-900">{file ? "Choose a different file" : "Tap to choose a PDF"}</span>
         <span className="text-xs text-gray-500">PDF only · max 20 MB</span>
       </button>
 
       {file && (
-        <div className="flex items-center gap-3 rounded-2xl border border-gray-200 bg-white p-3.5 shadow-soft">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
-            <FileText className="h-5 w-5" aria-hidden />
-          </span>
+        <div className="flex items-center gap-3 rounded-2xl border border-brand-200 bg-brand-50/50 p-3.5">
+          <FileText className="h-5 w-5 shrink-0 text-brand-700" aria-hidden />
           <div className="min-w-0 flex-1">
-            <p className="truncate text-sm font-semibold text-ink">{file.name}</p>
-            <p className="text-xs text-gray-500">{formatBytes(file.size)}</p>
+            <p className="truncate text-sm font-medium text-ink">{file.name}</p>
+            <p className="text-xs tabular text-gray-500">{formatBytes(file.size)}</p>
           </div>
           {!busy && (
-            <button type="button" aria-label="Remove file" onClick={() => setFile(null)} className="rounded-full p-2 text-gray-400 hover:bg-brand-50 hover:text-brand-700">
+            <button type="button" aria-label="Remove file" onClick={() => setFile(null)} className="rounded-md p-2 text-gray-400 hover:bg-gray-100 hover:text-ink">
               <X className="h-4 w-4" />
             </button>
           )}
@@ -132,24 +130,26 @@ export function UploadStep({
       <PdfPreview file={file} />
 
       {busy && (
-        <div className="space-y-2.5 rounded-2xl bg-brand-50/60 p-4">
-          <div className="flex items-center justify-between text-xs font-medium text-brand-900">
+        <div className="space-y-2.5 rounded-lg border border-gray-200 bg-gray-50 p-4">
+          <div className="flex items-center justify-between text-xs font-medium text-ink">
             <span>{checking ? "Checking your PDF…" : `Uploading… ${progress}%`}</span>
             <button type="button" onClick={cancel} className="font-semibold text-clay-700 underline underline-offset-4">
               Cancel
             </button>
           </div>
-          <div className="h-2 w-full overflow-hidden rounded-full bg-brand-100" role="progressbar" aria-valuenow={checking ? 100 : progress} aria-valuemin={0} aria-valuemax={100}>
-            <div className="h-full rounded-full bg-gradient-to-r from-brand-500 to-brand-700 transition-[width] duration-200" style={{ width: `${checking ? 100 : progress}%` }} />
+          <div className="h-1.5 w-full overflow-hidden rounded-full bg-brand-100" role="progressbar" aria-valuenow={checking ? 100 : progress} aria-valuemin={0} aria-valuemax={100}>
+            <div className="h-full rounded-full bg-brand-600 transition-[width] duration-200" style={{ width: `${checking ? 100 : progress}%` }} />
           </div>
         </div>
       )}
 
-      {error && <p role="alert" className="rounded-2xl border border-clay-200 bg-clay-50 p-3.5 text-sm text-clay-800">{error}</p>}
+      {error && <p role="alert" className="rounded-lg border border-clay-200 bg-clay-50 p-3.5 text-sm text-clay-800">{error}</p>}
 
-      <Button onClick={upload} disabled={!file || busy} loading={busy} size="lg" fullWidth>
-        Continue
-      </Button>
+      <div className="sticky bottom-3 z-20 -mx-1 rounded-lg border border-gray-300 bg-sheet/90 p-2 shadow-lift backdrop-blur-xl sm:static sm:mx-0 sm:border-0 sm:bg-transparent sm:p-0 sm:shadow-none">
+        <Button onClick={upload} disabled={!file || busy} loading={busy} size="lg" fullWidth>
+          Continue
+        </Button>
+      </div>
     </Card>
   );
 }

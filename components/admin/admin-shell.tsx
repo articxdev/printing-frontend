@@ -67,7 +67,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
   }
 
   const nav = (
-    <nav className="relative flex flex-col gap-1.5" aria-label="Admin sections">
+    <nav className="flex flex-col gap-0.5" aria-label="Admin sections">
       {NAV.map((item) => {
         const active = item.exact ? pathname === item.href : pathname?.startsWith(item.href);
         return (
@@ -75,16 +75,16 @@ export function AdminShell({ children }: { children: ReactNode }) {
             key={item.href}
             href={item.href}
             onClick={() => setMenuOpen(false)}
+            aria-current={active ? "page" : undefined}
             className={cn(
-              "flex items-center gap-3 rounded-xl px-4 py-2.5 text-sm font-medium",
+              "flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium",
               active
-                ? "bg-white/10 text-white shadow-soft ring-1 ring-inset ring-white/10"
-                : "text-brand-100/70 hover:bg-white/10 hover:text-white",
+                ? "bg-brand-500/15 text-white ring-1 ring-inset ring-brand-400/30"
+                : "text-brand-50/60 hover:bg-white/5 hover:text-white",
             )}
           >
             <item.icon className="h-4 w-4 shrink-0" aria-hidden />
             {item.label}
-            {active && <span className="ml-auto h-1.5 w-1.5 rounded-full bg-brand-300" aria-hidden />}
           </Link>
         );
       })}
@@ -95,21 +95,23 @@ export function AdminShell({ children }: { children: ReactNode }) {
     <div className="min-h-dvh">
       <TestModeBanner />
       <div className="mx-auto flex max-w-[1400px]">
-        <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col overflow-hidden bg-gradient-to-b from-brand-900 to-brand-800 p-5 lg:flex">
-          <div aria-hidden className="pointer-events-none absolute -bottom-28 -left-16 h-64 w-64 rounded-full bg-brand-400/20 blur-3xl" />
-          <div aria-hidden className="pointer-events-none absolute -right-20 -top-20 h-56 w-56 rounded-full bg-brand-300/10 blur-3xl" />
-          <Link href="/admin" className="relative mb-8 flex items-center gap-3 px-2 font-semibold">
-            <span className="brand-mark flex h-9 w-9 text-xs font-bold ring-1 ring-white/20">CP</span>
-            <span className="font-display tracking-tight text-white">CtrlP</span>
+        <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col overflow-hidden bg-pine-950 p-5 lg:flex">
+          <div aria-hidden className="pointer-events-none absolute -right-20 -top-24 h-56 w-56 rounded-full bg-brand-500/20 blur-3xl" />
+          <Link href="/admin" className="relative mb-9 flex items-center gap-3 px-2">
+            <span className="brand-mark h-9 w-9 bg-brand-600 text-xs font-bold tracking-tight">CP</span>
+            <div>
+              <p className="text-[15px] font-semibold tracking-tight text-white">CtrlP</p>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-brand-300">Staff console</p>
+            </div>
           </Link>
-          <p className="eyebrow relative mb-2 px-4 text-brand-300/70">Workspace</p>
+          <p className="relative mb-3 px-4 text-[10px] font-semibold uppercase tracking-[0.18em] text-brand-300/60">Workspace</p>
           {nav}
-          <div className="relative mt-auto space-y-3 border-t border-white/10 pt-5">
-            <p className="truncate px-4 text-xs text-brand-200/70">{me?.email}</p>
+          <div className="relative mt-auto space-y-2 border-t border-white/10 pt-5">
+            <p className="truncate px-4 text-xs text-brand-100/60">{me?.email}</p>
             <button
               type="button"
               onClick={logout}
-              className="flex w-full items-center gap-2 rounded-xl px-4 py-2.5 text-sm text-brand-100/70 hover:bg-white/10 hover:text-white"
+              className="flex w-full items-center gap-2 rounded-xl px-4 py-2.5 text-sm text-brand-50/60 hover:bg-white/5 hover:text-white"
             >
               <LogOut className="h-4 w-4" /> Sign out
             </button>
@@ -117,20 +119,20 @@ export function AdminShell({ children }: { children: ReactNode }) {
         </aside>
 
         <div className="min-w-0 flex-1">
-          <header className="glass-header sticky top-0 z-30 flex items-center justify-between px-5 py-3.5 lg:hidden">
-            <Link href="/admin" className="flex items-center gap-2.5 font-semibold">
-              <span className="brand-mark flex h-8 w-8 text-xs font-bold">CP</span>
-              <span className="font-display tracking-tight">Admin</span>
+          <header className="glass-header sticky top-0 z-30 flex h-14 items-center justify-between px-5 lg:hidden">
+            <Link href="/admin" className="flex items-center gap-2.5">
+              <span className="brand-mark h-7 w-7 text-[11px] font-bold tracking-tight">CP</span>
+              <span className="text-sm font-semibold tracking-tight text-ink">Admin</span>
             </Link>
-            <button type="button" onClick={() => setMenuOpen((v) => !v)} aria-label="Toggle menu" aria-expanded={menuOpen} className="rounded-full p-2 text-brand-800 hover:bg-brand-50">
+            <button type="button" onClick={() => setMenuOpen((v) => !v)} aria-label="Toggle menu" aria-expanded={menuOpen} className="rounded-md p-2 text-gray-700 hover:bg-gray-100">
               {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
           </header>
           {menuOpen && (
-            <div className="border-b border-gray-200 bg-brand-900 p-5 lg:hidden">
-              <p className="eyebrow mb-2 px-4 text-brand-300/70">Workspace</p>
+            <div className="border-b border-white/10 bg-pine-950 p-5 lg:hidden">
+              <p className="mb-3 px-4 text-[10px] font-semibold uppercase tracking-[0.18em] text-brand-300/60">Workspace</p>
               {nav}
-              <button type="button" onClick={logout} className="mt-3 flex w-full items-center gap-2 rounded-xl px-4 py-2.5 text-sm text-brand-100/70 hover:bg-white/10 hover:text-white">
+              <button type="button" onClick={logout} className="mt-3 flex w-full items-center gap-2 rounded-xl px-4 py-2.5 text-sm text-brand-50/60 hover:bg-white/5 hover:text-white">
                 <LogOut className="h-4 w-4" /> Sign out ({me?.email})
               </button>
             </div>

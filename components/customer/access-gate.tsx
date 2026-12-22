@@ -33,11 +33,11 @@ export function AccessGate({ onUnlocked }: { onUnlocked: () => void }) {
   return (
     <Card className="animate-fade-up space-y-6">
       <div className="flex items-start gap-4">
-        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-brand-50 text-brand-700">
-          <Lock className="h-5 w-5" aria-hidden />
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-gray-200 bg-gray-50 text-ink">
+          <Lock className="h-4 w-4" aria-hidden />
         </span>
         <div>
-          <h2 className="font-display text-xl font-semibold tracking-tight">Tester access code</h2>
+          <h2 className="text-lg font-semibold tracking-[-0.02em]">Tester access code</h2>
           <p className="mt-1 text-sm leading-relaxed text-gray-600">This kiosk is in a testing setup. Enter the access code to continue.</p>
         </div>
       </div>

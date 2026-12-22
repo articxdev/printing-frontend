@@ -19,15 +19,15 @@ interface ToastContextValue {
 const ToastContext = createContext<ToastContextValue | null>(null);
 
 const toneStyles: Record<ToastTone, string> = {
-  success: "border-brand-200 bg-brand-50 text-brand-900",
+  success: "border-brand-200 bg-sheet text-ink",
   error: "border-clay-200 bg-clay-50 text-clay-900",
-  info: "border-gray-200 bg-white text-brand-900",
+  info: "border-gray-300 bg-sheet text-ink",
 };
 
 const toneIcon: Record<ToastTone, ReactNode> = {
-  success: <CheckCircle2 className="h-5 w-5 shrink-0 text-brand-600" />,
-  error: <AlertCircle className="h-5 w-5 shrink-0 text-clay-600" />,
-  info: <Info className="h-5 w-5 shrink-0 text-brand-600" />,
+  success: <CheckCircle2 className="h-4 w-4 shrink-0 text-brand-700" />,
+  error: <AlertCircle className="h-4 w-4 shrink-0 text-clay-700" />,
+  info: <Info className="h-4 w-4 shrink-0 text-brand-700" />,
 };
 
 export function ToastProvider({ children }: { children: ReactNode }) {
@@ -49,13 +49,13 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   return (
     <ToastContext.Provider value={value}>
       {children}
-      <div aria-live="polite" aria-atomic="false" className="pointer-events-none fixed inset-x-0 bottom-6 z-[60] flex flex-col items-center gap-2 px-4 sm:items-end sm:pr-6">
+      <div aria-live="polite" aria-atomic="false" className="pointer-events-none fixed inset-x-0 bottom-4 z-[60] flex flex-col items-center gap-2 px-4 sm:items-end sm:pr-6">
         {toasts.map((t) => (
           <div
             key={t.id}
             role="status"
             className={cn(
-              "pointer-events-auto flex w-full max-w-sm animate-toast-in items-start gap-3 rounded-2xl border p-3.5 text-sm shadow-lift",
+              "pointer-events-auto flex w-full max-w-sm animate-toast-in items-start gap-2.5 rounded-2xl border p-4 text-sm shadow-lift",
               toneStyles[t.tone],
             )}
           >
@@ -65,7 +65,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
               type="button"
               onClick={() => dismiss(t.id)}
               aria-label="Dismiss notification"
-              className="rounded-full p-1 opacity-60 hover:bg-black/5 hover:opacity-100"
+              className="rounded p-0.5 text-gray-400 hover:text-ink"
             >
               <X className="h-4 w-4" />
             </button>
