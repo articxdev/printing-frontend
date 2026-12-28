@@ -15,15 +15,15 @@ export function Stepper({ current }: { current: StepperStep | null }) {
           <li key={step.key} className="relative flex items-center gap-4 pb-5 last:pb-0">
             {!last && (
               <span
-                className={cn("absolute left-[11px] top-7 h-[calc(100%-1.5rem)] w-px", done ? "bg-brand-600" : "bg-gray-200")}
+                className={cn("absolute left-[13px] top-8 h-[calc(100%-2rem)] w-px", done ? "bg-brand-600" : "bg-gray-200")}
                 aria-hidden
               />
             )}
             <span
               className={cn(
-                "relative z-10 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border transition-colors",
-                done && "border-ink bg-ink text-white",
-                active && "border-ink bg-sheet text-ink",
+                "relative z-10 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border transition-colors",
+                done && "border-brand-700 bg-brand-700 text-white",
+                active && "border-brand-600 bg-brand-50 text-brand-700 ring-4 ring-brand-100",
                 !done && !active && "border-gray-300 bg-sheet text-gray-400",
               )}
               aria-hidden
@@ -32,9 +32,9 @@ export function Stepper({ current }: { current: StepperStep | null }) {
             </span>
             <span
               className={cn(
-                "text-sm transition-colors",
+                "font-display text-sm transition-colors",
                 done && "font-medium text-ink",
-                active && "font-semibold text-ink",
+                active && "font-semibold text-brand-900",
                 !done && !active && "text-gray-400",
               )}
             >

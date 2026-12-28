@@ -1,12 +1,10 @@
-@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --font-sans: "Poppins", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-display: "Poppins", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-sans: "DM Sans Variable", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Plus Jakarta Sans Variable", "DM Sans Variable", ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {
@@ -17,8 +15,11 @@
 
   body {
     @apply bg-paper text-ink antialiased select-none;
-    /* A single soft ambient light from the top — warm, tactile, never busy. */
-    background-image: radial-gradient(70rem 40rem at 50% -18%, rgba(203, 239, 218, 0.55), transparent 68%);
+    /* Warm ivory canvas with a soft botanical light from the top and subtle paper grain. */
+    background-image:
+      radial-gradient(64rem 34rem at 50% -14%, rgba(203, 239, 218, 0.6), transparent 66%),
+      radial-gradient(30rem 24rem at 100% 8%, rgba(167, 222, 189, 0.18), transparent 70%),
+      url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.028'/%3E%3C/svg%3E");
     background-attachment: fixed;
   }
 
@@ -27,8 +28,7 @@
     color: theme("colors.pine.950");
   }
 
-  /* The site is copy/select-locked, except form fields (you must be able to
-     edit them) and elements explicitly marked .selectable (order IDs). */
+  /* The site is copy/select-locked, except form fields and .selectable (order IDs). */
   input,
   textarea,
   select,
@@ -82,7 +82,7 @@
   }
 
   .eyebrow {
-    @apply text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-700;
+    @apply text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-700;
   }
 
   .quiet-link {
@@ -101,6 +101,15 @@
   .pine-surface {
     @apply rounded-3xl bg-pine-900 text-white shadow-arch ring-1 ring-inset ring-white/10;
   }
+
+  /* Fine architectural grid used sparingly behind hero moments. */
+  .grid-field {
+    background-image:
+      linear-gradient(to right, rgba(16, 98, 60, 0.055) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(16, 98, 60, 0.055) 1px, transparent 1px);
+    background-size: 28px 28px;
+    mask-image: radial-gradient(ellipse 70% 65% at 50% 40%, black, transparent);
+  }
 }
 
 @layer utilities {
@@ -117,7 +126,6 @@
     font-variant-numeric: tabular-nums;
   }
 
-  /* Decorative blobs from earlier passes are retired. */
   .organic-field {
     @apply pointer-events-none absolute hidden;
   }

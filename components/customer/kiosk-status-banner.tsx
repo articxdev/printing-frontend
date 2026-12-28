@@ -28,7 +28,7 @@ export function KioskStatusBanner({ status, loading, error }: { status?: KioskSt
           <WifiOff className="h-4 w-4" aria-hidden />
         </span>
         <div>
-          <p className="text-sm font-semibold text-clay-900">We cannot reach this kiosk right now</p>
+          <p className="font-display text-sm font-semibold text-clay-900">We cannot reach this kiosk right now</p>
           <p className="mt-1 text-sm leading-relaxed text-clay-800">Check your connection and refresh the page, or ask kiosk staff for help.</p>
         </div>
       </Card>
@@ -43,7 +43,7 @@ export function KioskStatusBanner({ status, loading, error }: { status?: KioskSt
         </span>
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <p className="text-sm font-semibold">{status.name}</p>
+            <p className="font-display text-sm font-semibold">{status.name}</p>
             <Badge>Offline</Badge>
           </div>
           <p className="mt-1 text-sm leading-relaxed text-gray-600">This kiosk is offline. Please try again in a few minutes or find another kiosk.</p>
@@ -60,7 +60,7 @@ export function KioskStatusBanner({ status, loading, error }: { status?: KioskSt
         </span>
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <p className="text-sm font-semibold text-amber-950">{status.name}</p>
+            <p className="font-display text-sm font-semibold text-amber-950">{status.name}</p>
             <Badge tone="warning">Paused</Badge>
           </div>
           <p className="mt-1 text-sm leading-relaxed text-amber-900">This kiosk is paused for maintenance. Please try again later.</p>
@@ -78,7 +78,7 @@ export function KioskStatusBanner({ status, loading, error }: { status?: KioskSt
         </span>
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <p className={`text-sm font-semibold ${busy ? "text-amber-950" : "text-clay-900"}`}>{status.name}</p>
+            <p className={`font-display text-sm font-semibold ${busy ? "text-amber-950" : "text-clay-900"}`}>{status.name}</p>
             <Badge tone={busy ? "warning" : "danger"}>{busy ? "Busy" : "Needs attention"}</Badge>
           </div>
           <p className="mt-1 text-sm leading-relaxed text-gray-700">
@@ -96,7 +96,7 @@ export function KioskStatusBanner({ status, loading, error }: { status?: KioskSt
         <span className="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full bg-brand-300 animate-pulse-dot" aria-hidden />
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2.5">
-            <p className="text-sm font-semibold text-white">{status.name}</p>
+            <p className="font-display text-sm font-semibold text-white">{status.name}</p>
             <span className="rounded-full border border-white/15 bg-white/10 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-brand-200">
               {status.queue_length > 0 ? "In queue" : "Ready"}
             </span>
