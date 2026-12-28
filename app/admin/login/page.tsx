@@ -21,6 +21,7 @@ function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const next = searchParams.get("next") || "/admin";
+  const expired = searchParams.get("reason") === "expired";
 
   const [mode, setMode] = useState<Mode>("otp-email");
   const [email, setEmail] = useState("");
@@ -147,6 +148,11 @@ function LoginForm() {
         </div>
 
         <div className="p-7">
+          {expired && (
+            <p role="status" className="mb-5 rounded-lg border border-amber-200 bg-amber-50 p-3.5 text-sm text-amber-900">
+              Your admin session ended after 1 hour. Sign in again with your email code to continue.
+            </p>
+          )}
           {exchangeError && (
             <p role="alert" className="mb-5 rounded-lg border border-clay-200 bg-clay-50 p-3.5 text-sm text-clay-800">
               {exchangeError}

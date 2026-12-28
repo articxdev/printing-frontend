@@ -2,9 +2,9 @@
 
 import { useQueryClient, useQuery } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
-import { createContext, useCallback, useContext, useMemo, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, type ReactNode } from "react";
 
-import { api, setCsrfToken } from "@/lib/api";
+import { api, setCsrfToken, setUnauthorizedHandler } from "@/lib/api";
 import type { AdminMe } from "@/lib/types";
 
 interface AdminAuthValue {
@@ -35,11 +35,30 @@ export function AdminAuthProvider({ children }: { children: ReactNode }) {
     staleTime: 60_000,
   });
 
+  const expireSession = useCallback(() => {
+    setCsrfToken("");
+    queryClient.clear();
+    router.replace("/admin/login?reason=expired");
+  }, [queryClient, router]);
+
+  useEffect(() => {
+    setUnauthorizedHandler(expireSession);
+    return () => setUnauthorizedHandler(null);
+  }, [expireSession]);
+
+  // Automatically sign out when the server-issued 1-hour session ends.
+  useEffect(() => {
+    const seconds = meQuery.data?.expires_in_seconds;
+    if (!seconds) return;
+    const timer = window.setTimeout(expireSession, Math.max(0, seconds * 1000 - 5000));
+    return () => window.clearTimeout(timer);
+  }, [meQuery.data?.expires_in_seconds, expireSession]);
+
   const login = useCallback(
     async (email: string, password: string) => {
       const res = await api.adminLogin(email, password);
       setCsrfToken(res.csrf);
-      queryClient.setQueryData(["admin", "me"], { email: res.email, csrf: res.csrf });
+      queryClient.setQueryData(["admin", "me"], { email: res.email, csrf: res.csrf, expires_in_seconds: res.expires_in_seconds ?? 3600 });
     },
     [queryClient],
   );
@@ -52,7 +71,7 @@ export function AdminAuthProvider({ children }: { children: ReactNode }) {
     async (email: string, code: string) => {
       const res = await api.adminVerifyOtp(email, code);
       setCsrfToken(res.csrf);
-      queryClient.setQueryData(["admin", "me"], { email: res.email, csrf: res.csrf });
+      queryClient.setQueryData(["admin", "me"], { email: res.email, csrf: res.csrf, expires_in_seconds: res.expires_in_seconds ?? 3600 });
     },
     [queryClient],
   );
@@ -61,7 +80,7 @@ export function AdminAuthProvider({ children }: { children: ReactNode }) {
     async (accessToken: string) => {
       const res = await api.adminExchangeSupabaseSession(accessToken);
       setCsrfToken(res.csrf);
-      queryClient.setQueryData(["admin", "me"], { email: res.email, csrf: res.csrf });
+      queryClient.setQueryData(["admin", "me"], { email: res.email, csrf: res.csrf, expires_in_seconds: res.expires_in_seconds ?? 3600 });
     },
     [queryClient],
   );

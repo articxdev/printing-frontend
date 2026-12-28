@@ -80,6 +80,7 @@ export interface OrderStatusResponse {
 export interface AdminMe {
   email: string;
   csrf: string;
+  expires_in_seconds: number;
 }
 
 export interface AdminRecord {
@@ -91,6 +92,7 @@ export interface AdminRecord {
 export interface LoginResponse {
   email: string;
   csrf: string;
+  expires_in_seconds?: number;
 }
 
 export interface OrderSummary {

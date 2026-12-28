@@ -55,6 +55,12 @@ export function getCsrfToken(): string {
   return csrfToken;
 }
 
+// Called when an authenticated admin request gets 401 (session expired).
+let unauthorizedHandler: (() => void) | null = null;
+export function setUnauthorizedHandler(fn: (() => void) | null): void {
+  unauthorizedHandler = fn;
+}
+
 function extractError(status: number, data: unknown): ApiError {
   const detail = (data as { detail?: unknown } | null)?.detail;
   if (typeof detail === "string") return new ApiError(status, "error", detail);
@@ -109,7 +115,18 @@ async function request<T>(path: string, options: RequestOptions = {}): Promise<T
       data = null;
     }
   }
-  if (!res.ok) throw extractError(res.status, data);
+  if (!res.ok) {
+    if (
+      res.status === 401 &&
+      path.startsWith("/admin/") &&
+      !path.startsWith("/admin/login") &&
+      !path.startsWith("/admin/otp/") &&
+      !path.startsWith("/admin/auth/")
+    ) {
+      unauthorizedHandler?.();
+    }
+    throw extractError(res.status, data);
+  }
   return data as T;
 }
 
