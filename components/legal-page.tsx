@@ -1,7 +1,8 @@
-import Link from "next/link";
 import type { ReactNode } from "react";
-
+import Link from "next/link";
 import { ArrowLeft, FileText, ShieldCheck, Wallet } from "lucide-react";
+
+import { SiteFooter } from "@/components/site-footer";
 
 const DOCS = [
   { href: "/terms", label: "Terms of service", icon: FileText },
@@ -108,8 +109,8 @@ export function LegalPage({
 
           <div className="flex flex-wrap items-center justify-between gap-3 px-1 text-xs text-gray-500">
             <p>Questions about an order? Contact the support address shown on your order page.</p>
-            <Link href="/" className="quiet-link">Return home</Link>
           </div>
+          <SiteFooter compact showStaff />
         </div>
       </div>
     </main>

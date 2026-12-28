@@ -26,7 +26,7 @@ function AdminFooter() {
   const health = useQuery({ queryKey: ["health"], queryFn: api.getHealth, staleTime: 60_000, retry: false });
   return (
     <footer className="flex flex-wrap items-center gap-x-5 gap-y-1 px-4 pb-8 pt-2 text-xs text-gray-400 lg:px-10">
-      <span>CtrlP Admin</span>
+      <span>CtrlP Admin by <a href="https://nexarrive.tech" target="_blank" rel="noreferrer noopener" className="underline decoration-gray-300 underline-offset-2 hover:text-brand-700">Nexarrive</a></span>
       <span>API v{health.data?.version ?? "…"}</span>
       <span>Build {process.env.NEXT_PUBLIC_GIT_COMMIT || "local"}</span>
       {health.data && (

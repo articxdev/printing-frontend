@@ -7,6 +7,7 @@ import { Suspense, useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 
 import { useAppConfig } from "@/app/providers";
+import { SiteFooter } from "@/components/site-footer";
 import { Stepper } from "@/components/customer/stepper";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
@@ -232,11 +233,7 @@ function OrderView() {
           </>
         )}
 
-        <nav className="flex justify-center gap-5 pt-6 text-xs">
-          <Link href="/terms" className="quiet-link">Terms</Link>
-          <Link href="/privacy" className="quiet-link">Privacy</Link>
-          <Link href="/refund" className="quiet-link">Refund policy</Link>
-        </nav>
+        <SiteFooter compact />
       </main>
     </div>
   );

@@ -1,16 +1,12 @@
-"use client";
+import type { Metadata } from "next";
 
-import { usePathname } from "next/navigation";
+import AdminLayoutClient from "@/components/admin/admin-layout-client";
 
-import { AdminShell } from "@/components/admin/admin-shell";
-import { AdminAuthProvider } from "@/lib/admin-auth";
+// Keep admin pages out of search engines.
+export const metadata: Metadata = {
+  robots: { index: false, follow: false },
+};
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
-  const pathname = usePathname();
-  const isLogin = pathname === "/admin/login";
-  return (
-    <AdminAuthProvider>
-      {isLogin ? children : <AdminShell>{children}</AdminShell>}
-    </AdminAuthProvider>
-  );
+  return <AdminLayoutClient>{children}</AdminLayoutClient>;
 }

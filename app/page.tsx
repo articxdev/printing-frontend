@@ -1,5 +1,7 @@
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, FileUp, LockKeyhole, Printer, ScanLine, ShieldCheck, Wallet } from "lucide-react";
+import { FileUp, CheckCircle2, LockKeyhole, Printer, ScanLine, ShieldCheck, Wallet } from "lucide-react";
+
+import { SiteFooter } from "@/components/site-footer";
 
 const STEPS = [
   {
@@ -126,17 +128,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        <footer className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-gray-200 pt-6 text-xs text-gray-500">
-          <p className="font-display font-semibold text-pine-900">CtrlP</p>
-          <nav className="flex flex-wrap items-center gap-x-5 gap-y-2">
-            <Link href="/terms" className="quiet-link">Terms</Link>
-            <Link href="/privacy" className="quiet-link">Privacy</Link>
-            <Link href="/refund" className="quiet-link">Refund policy</Link>
-            <Link href="/admin" className="quiet-link inline-flex items-center gap-1">
-              Staff <ArrowRight className="h-3 w-3" aria-hidden />
-            </Link>
-          </nav>
-        </footer>
+        <SiteFooter showStaff />
       </div>
     </main>
   );

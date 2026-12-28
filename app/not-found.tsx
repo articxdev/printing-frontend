@@ -1,5 +1,7 @@
 import Link from "next/link";
 
+import { SiteFooter } from "@/components/site-footer";
+
 export default function NotFound() {
   return (
     <main className="mx-auto flex min-h-dvh max-w-md flex-col justify-center px-6 py-12">
@@ -9,6 +11,9 @@ export default function NotFound() {
       <Link href="/" className="mt-7 inline-flex h-11 w-fit items-center rounded-xl bg-brand-600 px-6 text-sm font-semibold text-white shadow-glow hover:bg-brand-700">
         Go home
       </Link>
+      <div className="mt-12">
+        <SiteFooter compact showStaff />
+      </div>
     </main>
   );
 }

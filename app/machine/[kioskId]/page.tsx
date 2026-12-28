@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 
 import { useAppConfig } from "@/app/providers";
+import { SiteFooter } from "@/components/site-footer";
 import { AccessGate } from "@/components/customer/access-gate";
 import { ConfirmStep } from "@/components/customer/confirm-step";
 import { KioskStatusBanner } from "@/components/customer/kiosk-status-banner";
@@ -192,11 +193,7 @@ export default function KioskPage() {
           </button>
         )}
 
-        <nav className="flex justify-center gap-5 pt-6 text-xs">
-          <Link href="/terms" className="quiet-link">Terms</Link>
-          <Link href="/privacy" className="quiet-link">Privacy</Link>
-          <Link href="/refund" className="quiet-link">Refund policy</Link>
-        </nav>
+        <SiteFooter compact />
       </main>
     </div>
   );
