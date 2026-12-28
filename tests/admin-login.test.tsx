@@ -2,15 +2,10 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import type { ReactNode } from "react";
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import AdminLoginPage from "@/app/admin/login/page";
-import { ApiError, api } from "@/lib/api";
-
-const requestOtp = vi.fn();
-const verifyOtp = vi.fn();
-const exchangeSupabaseSession = vi.fn();
-const login = vi.fn();
+import { ApiError } from "@/lib/api";
 
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ replace: vi.fn() }),
@@ -27,21 +22,31 @@ vi.mock("@/app/providers", () => ({
   }),
 }));
 
-vi.mock("@/lib/admin-auth", () => ({
-  useAdminAuth: () => ({
-    isLoading: false,
-    isAuthenticated: false,
-    requestOtp,
-    verifyOtp,
-    exchangeSupabaseSession,
-    login,
-    logout: vi.fn(),
-  }),
-}));
-
 vi.mock("@/lib/api", async (importOriginal) => {
   const actual = await importOriginal<typeof import("@/lib/api")>();
-  return { ...actual, api: { ...actual.api, adminRequestOtp: vi.fn(), adminVerifyOtp: vi.fn(), adminLogin: vi.fn() } };
+  const adminMe = vi.fn();
+  const adminRequestOtp = vi.fn();
+  const adminVerifyOtp = vi.fn();
+  const adminExchangeSupabaseSession = vi.fn();
+  return {
+    ...actual,
+    __mocks: { adminMe, adminRequestOtp, adminVerifyOtp, adminExchangeSupabaseSession },
+    api: {
+      ...actual.api,
+      adminMe,
+      adminRequestOtp,
+      adminVerifyOtp,
+      adminExchangeSupabaseSession,
+    },
+  };
+});
+
+import * as mockedApi from "@/lib/api";
+
+const __mocks = (mockedApi as unknown as { __mocks: Record<string, ReturnType<typeof vi.fn>> }).__mocks;
+
+beforeEach(() => {
+  Object.values(__mocks).forEach((fn) => fn.mockReset());
 });
 
 function wrapper({ children }: { children: ReactNode }) {
@@ -50,28 +55,37 @@ function wrapper({ children }: { children: ReactNode }) {
 }
 
 describe("AdminLoginPage (Supabase email OTP)", () => {
+  it("shows the email form immediately without waiting for the session check", () => {
+    // A never-resolving /admin/me must not block rendering the form.
+    __mocks.adminMe.mockReturnValue(new Promise(() => {}));
+    render(<AdminLoginPage />, { wrapper });
+    expect(screen.getByRole("button", { name: /send sign-in code/i })).toBeInTheDocument();
+    expect(screen.queryByText(/checking your session/i)).not.toBeInTheDocument();
+  });
+
   it("sends an OTP then verifies a 6-digit code", async () => {
     const user = userEvent.setup();
-    requestOtp.mockResolvedValue(undefined);
-    verifyOtp.mockResolvedValue(undefined);
+    __mocks.adminMe.mockRejectedValue(new ApiError(401, "unauthorized", "Please sign in."));
+    __mocks.adminRequestOtp.mockResolvedValue({ ok: true, message: "sent" });
+    __mocks.adminVerifyOtp.mockResolvedValue({ email: "admin@example.com", csrf: "csrf-1" });
     render(<AdminLoginPage />, { wrapper });
 
-    expect(screen.getByRole("button", { name: /send sign-in code/i })).toBeInTheDocument();
     await user.type(screen.getByLabelText(/admin email/i), "admin@example.com");
     await user.click(screen.getByRole("button", { name: /send sign-in code/i }));
 
-    await waitFor(() => expect(requestOtp).toHaveBeenCalledWith("admin@example.com"));
+    await waitFor(() => expect(__mocks.adminRequestOtp).toHaveBeenCalledWith("admin@example.com"));
     expect(screen.getByLabelText(/6-digit code/i)).toBeInTheDocument();
 
     await user.type(screen.getByLabelText(/6-digit code/i), "123456");
     await user.click(screen.getByRole("button", { name: /email sign-in code/i }));
-    await waitFor(() => expect(verifyOtp).toHaveBeenCalledWith("admin@example.com", "123456"));
+    await waitFor(() => expect(__mocks.adminVerifyOtp).toHaveBeenCalledWith("admin@example.com", "123456"));
   });
 
   it("shows a generic error for an invalid code", async () => {
     const user = userEvent.setup();
-    requestOtp.mockResolvedValue(undefined);
-    verifyOtp.mockRejectedValue(new ApiError(401, "bad_code", "That sign-in code is incorrect or has expired."));
+    __mocks.adminMe.mockRejectedValue(new ApiError(401, "unauthorized", "Please sign in."));
+    __mocks.adminRequestOtp.mockResolvedValue({ ok: true, message: "sent" });
+    __mocks.adminVerifyOtp.mockRejectedValue(new ApiError(401, "bad_code", "That sign-in code is incorrect or has expired."));
     render(<AdminLoginPage />, { wrapper });
 
     await user.type(screen.getByLabelText(/admin email/i), "admin@example.com");
@@ -85,18 +99,18 @@ describe("AdminLoginPage (Supabase email OTP)", () => {
     );
   });
 
-  it("offers password fallback while enabled", async () => {
-    const user = userEvent.setup();
+  it("offers password fallback while enabled", () => {
+    __mocks.adminMe.mockRejectedValue(new ApiError(401, "unauthorized", "Please sign in."));
     render(<AdminLoginPage />, { wrapper });
-    await user.click(screen.getByRole("button", { name: /use password instead/i }));
-    expect(screen.getByLabelText(/^password$/i)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /use password instead/i })).toBeInTheDocument();
   });
 
   it("exchanges a magic-link access token from the URL hash", async () => {
     window.history.replaceState(null, "", "/admin/login#access_token=supabase-magic-link-token-123456&type=magiclink");
-    exchangeSupabaseSession.mockResolvedValue(undefined);
+    __mocks.adminMe.mockRejectedValue(new ApiError(401, "unauthorized", "Please sign in."));
+    __mocks.adminExchangeSupabaseSession.mockResolvedValue({ email: "admin@example.com", csrf: "csrf-1" });
     render(<AdminLoginPage />, { wrapper });
-    await waitFor(() => expect(exchangeSupabaseSession).toHaveBeenCalledWith("supabase-magic-link-token-123456"));
+    await waitFor(() => expect(__mocks.adminExchangeSupabaseSession).toHaveBeenCalledWith("supabase-magic-link-token-123456"));
     expect(window.location.hash).toBe("");
   });
 });

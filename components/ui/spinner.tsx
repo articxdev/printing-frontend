@@ -1,3 +1,9 @@
+import { cn } from "@/lib/cn";
+
+export function spinner(className = "h-5 w-5") {
+  return cn("inline-block animate-spin rounded-full border-2 border-gray-200 border-t-ink", className);
+}
+
 export function Spinner({ className = "h-5 w-5" }: { className?: string }) {
   return (
     <span

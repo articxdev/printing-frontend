@@ -5,19 +5,18 @@ import { Suspense, useEffect, useState, type FormEvent } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 
 import { useAppConfig } from "@/app/providers";
-import { useAdminAuth } from "@/lib/admin-auth";
+import { api, setCsrfToken } from "@/lib/api";
 import { ApiError } from "@/lib/api";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Field, Input } from "@/components/ui/input";
-import { PageSpinner } from "@/components/ui/spinner";
+import { spinner } from "@/components/ui/spinner";
 import { TestModeBanner } from "@/components/ui/test-mode-banner";
 
 type Mode = "otp-email" | "otp-code" | "password";
 
 function LoginForm() {
   const { config } = useAppConfig();
-  const { login, requestOtp, verifyOtp, exchangeSupabaseSession, isAuthenticated, isLoading } = useAdminAuth();
   const router = useRouter();
   const searchParams = useSearchParams();
   const next = searchParams.get("next") || "/admin";
@@ -36,9 +35,36 @@ function LoginForm() {
 
   const passwordEnabled = config?.password_login_enabled ?? false;
 
+  function finish(res: { email: string; csrf: string }) {
+    setCsrfToken(res.csrf);
+    router.replace(next.startsWith("/admin") ? next : "/admin");
+  }
+
+  function friendlyError(err: unknown, fallback: string): string {
+    if (err instanceof ApiError && err.status === 0) return err.message;
+    if (err instanceof ApiError && err.code === "rate_limited") return err.message;
+    return fallback;
+  }
+
+  // Background session check: only redirect once we KNOW the user is signed in.
+  // The form stays visible immediately while this runs, so there is no blocking
+  // "Checking your session…" spinner on the login page.
   useEffect(() => {
-    if (!isLoading && isAuthenticated) router.replace("/admin");
-  }, [isAuthenticated, isLoading, router]);
+    let alive = true;
+    api.adminMe()
+      .then((me) => {
+        if (!alive) return;
+        setCsrfToken(me.csrf);
+        router.replace(next.startsWith("/admin") ? next : "/admin");
+      })
+      .catch(() => {
+        // 401 = not signed in; stay on the form with no error message.
+      });
+    return () => {
+      alive = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // Supabase's default (free-plan) email sends a magic link. Clicking it
   // redirects here with #access_token=...; exchange it for our admin cookie.
@@ -50,13 +76,12 @@ function LoginForm() {
     window.history.replaceState(null, "", window.location.pathname + window.location.search);
     if (!accessToken) return;
     setExchanging(true);
-    exchangeSupabaseSession(accessToken)
+    api.adminExchangeSupabaseSession(accessToken)
       .then(finish)
       .catch((err) => {
         setExchangeError(friendlyError(err, "That sign-in link is invalid or has expired."));
         setExchanging(false);
       });
-    // Run once on mount.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -66,16 +91,6 @@ function LoginForm() {
     return () => window.clearTimeout(timer);
   }, [resendIn]);
 
-  function finish() {
-    router.replace(next.startsWith("/admin") ? next : "/admin");
-  }
-
-  function friendlyError(err: unknown, fallback: string): string {
-    if (err instanceof ApiError && err.status === 0) return err.message;
-    if (err instanceof ApiError && err.code === "rate_limited") return err.message;
-    return fallback;
-  }
-
   async function sendCode(e?: FormEvent) {
     e?.preventDefault();
     if (busy || !email.trim() || resendIn > 0) return;
@@ -83,13 +98,13 @@ function LoginForm() {
     setError(null);
     setNotice(null);
     try {
-      await requestOtp(email.trim());
+      await api.adminRequestOtp(email.trim());
       setMode("otp-code");
       setCode("");
       setResendIn(60);
       setNotice("If this address is an admin, a sign-in link or 6-digit code has been sent to their email.");
     } catch (err) {
-      setError(friendlyError(err, "We could not send the sign-in code. Please try again."));
+      setError(friendlyError(err, "We could not send the sign-in email. Please try again."));
     } finally {
       setBusy(false);
     }
@@ -101,8 +116,8 @@ function LoginForm() {
     setBusy(true);
     setError(null);
     try {
-      await verifyOtp(email.trim(), code.trim());
-      finish();
+      const res = await api.adminVerifyOtp(email.trim(), code.trim());
+      finish(res);
     } catch (err) {
       setError(friendlyError(err, "That sign-in code is incorrect or has expired."));
       setBusy(false);
@@ -115,16 +130,14 @@ function LoginForm() {
     setBusy(true);
     setError(null);
     try {
-      await login(email.trim(), password);
-      finish();
+      const res = await api.adminLogin(email.trim(), password);
+      finish(res);
     } catch (err) {
       // Generic error text: never reveal whether the email exists.
       setError(friendlyError(err, "Incorrect email or password."));
       setBusy(false);
     }
   }
-
-  if (isLoading || exchanging) return <PageSpinner label={exchanging ? "Signing you in…" : "Checking your session…"} />;
 
   const title = mode === "password" ? "Password sign in" : "Email sign-in code";
   const subtitle =
@@ -148,14 +161,19 @@ function LoginForm() {
         </div>
 
         <div className="p-7">
-          {expired && (
-            <p role="status" className="mb-5 rounded-lg border border-amber-200 bg-amber-50 p-3.5 text-sm text-amber-900">
-              Your admin session ended after 1 hour. Sign in again with your email code to continue.
+          {exchanging && (
+            <p role="status" className="mb-5 flex items-center gap-2 text-sm text-brand-800">
+              <span className={spinner("h-4 w-4")} aria-hidden /> Signing you in…
             </p>
           )}
           {exchangeError && (
             <p role="alert" className="mb-5 rounded-lg border border-clay-200 bg-clay-50 p-3.5 text-sm text-clay-800">
               {exchangeError}
+            </p>
+          )}
+          {expired && (
+            <p role="status" className="mb-5 rounded-lg border border-amber-200 bg-amber-50 p-3.5 text-sm text-amber-900">
+              Your admin session ended after 1 hour. Sign in again with your email code to continue.
             </p>
           )}
           {mode === "otp-email" && (
@@ -169,7 +187,7 @@ function LoginForm() {
                   {error}
                 </p>
               )}
-              <Button type="submit" fullWidth size="lg" loading={busy} disabled={!email.trim()}>
+              <Button type="submit" fullWidth size="lg" loading={busy} disabled={!email.trim() || exchanging}>
                 <Mail className="h-4 w-4" /> Send sign-in code
               </Button>
               {passwordEnabled && (
@@ -207,7 +225,7 @@ function LoginForm() {
                   {error}
                 </p>
               )}
-              <Button type="submit" fullWidth size="lg" loading={busy} disabled={code.trim().length < 4}>
+              <Button type="submit" fullWidth size="lg" loading={busy} disabled={code.trim().length < 4 || exchanging}>
                 <KeyRound className="h-4 w-4" /> {title}
               </Button>
               <div className="flex items-center justify-between text-xs">
@@ -244,7 +262,7 @@ function LoginForm() {
                   {error}
                 </p>
               )}
-              <Button type="submit" fullWidth size="lg" loading={busy} disabled={!email || !password}>
+              <Button type="submit" fullWidth size="lg" loading={busy} disabled={!email || !password || exchanging}>
                 Sign in
               </Button>
               <button type="button" onClick={() => { setMode("otp-email"); setError(null); }} className="quiet-link mx-auto block text-xs">
@@ -262,7 +280,7 @@ export default function AdminLoginPage() {
   return (
     <>
       <TestModeBanner />
-      <Suspense fallback={<PageSpinner />}>
+      <Suspense fallback={<main className="min-h-[70dvh]" />}>
         <LoginForm />
       </Suspense>
     </>
