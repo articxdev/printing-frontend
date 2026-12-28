@@ -21,6 +21,7 @@ export type PaymentMode = "test" | "live";
 export interface AppConfig {
   payment_mode: PaymentMode;
   support_contact: string;
+  password_login_enabled: boolean;
 }
 
 export interface HealthResponse {

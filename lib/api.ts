@@ -139,6 +139,10 @@ export const api = {
   // ----------------------------------------------------------------- admin
   adminLogin: (email: string, password: string) =>
     request<LoginResponse>("/admin/login", { method: "POST", body: { email, password } }),
+  adminRequestOtp: (email: string) =>
+    request<{ ok: boolean; message: string }>("/admin/otp/request", { method: "POST", body: { email } }),
+  adminVerifyOtp: (email: string, code: string) =>
+    request<LoginResponse>("/admin/otp/verify", { method: "POST", body: { email, code } }),
   adminLogout: () => request<{ ok: boolean }>("/admin/logout", { method: "POST" }),
   adminMe: () => request<AdminMe>("/admin/me"),
   overview: () => request<OverviewResponse>("/admin/overview"),

@@ -12,6 +12,8 @@ interface AdminAuthValue {
   isLoading: boolean;
   isAuthenticated: boolean;
   login: (email: string, password: string) => Promise<void>;
+  requestOtp: (email: string) => Promise<void>;
+  verifyOtp: (email: string, code: string) => Promise<void>;
   logout: () => Promise<void>;
 }
 
@@ -37,9 +39,21 @@ export function AdminAuthProvider({ children }: { children: ReactNode }) {
       const res = await api.adminLogin(email, password);
       setCsrfToken(res.csrf);
       queryClient.setQueryData(["admin", "me"], { email: res.email, csrf: res.csrf });
-      router.replace("/admin");
     },
-    [queryClient, router],
+    [queryClient],
+  );
+
+  const requestOtp = useCallback(async (email: string) => {
+    await api.adminRequestOtp(email);
+  }, []);
+
+  const verifyOtp = useCallback(
+    async (email: string, code: string) => {
+      const res = await api.adminVerifyOtp(email, code);
+      setCsrfToken(res.csrf);
+      queryClient.setQueryData(["admin", "me"], { email: res.email, csrf: res.csrf });
+    },
+    [queryClient],
   );
 
   const logout = useCallback(async () => {
@@ -58,9 +72,11 @@ export function AdminAuthProvider({ children }: { children: ReactNode }) {
       isLoading: meQuery.isLoading,
       isAuthenticated: Boolean(meQuery.data),
       login,
+      requestOtp,
+      verifyOtp,
       logout,
     }),
-    [meQuery.data, meQuery.isLoading, login, logout],
+    [meQuery.data, meQuery.isLoading, login, requestOtp, verifyOtp, logout],
   );
 
   return <AdminAuthContext.Provider value={value}>{children}</AdminAuthContext.Provider>;
