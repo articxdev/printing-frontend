@@ -82,6 +82,12 @@ export interface AdminMe {
   csrf: string;
 }
 
+export interface AdminRecord {
+  id: number;
+  email: string;
+  created_at: string | null;
+}
+
 export interface LoginResponse {
   email: string;
   csrf: string;

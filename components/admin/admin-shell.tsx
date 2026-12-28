@@ -1,7 +1,7 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { Activity, LayoutDashboard, LogOut, Menu, Printer, ReceiptText, Settings, X } from "lucide-react";
+import { Activity, LayoutDashboard, LogOut, Menu, Printer, ReceiptText, Settings, Users, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
@@ -19,6 +19,7 @@ const NAV = [
   { href: "/admin/kiosks", label: "Kiosks", icon: Printer },
   { href: "/admin/settings", label: "Settings", icon: Settings },
   { href: "/admin/diagnostics", label: "Diagnostics", icon: Activity },
+  { href: "/admin/admins", label: "Admins", icon: Users },
 ];
 
 function AdminFooter() {

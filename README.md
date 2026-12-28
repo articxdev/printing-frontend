@@ -4,7 +4,7 @@ Next.js (App Router) + TypeScript + Tailwind web app for the pay-to-print kiosk:
 
 - **Customer flow** (`/machine/[kioskId]`): kiosk status, tester access gate, PDF upload to Supabase Storage, print options with a live server quote, terms gate and Cashfree checkout.
 - **Order status** (`/order/[orderId]?token=…`): polling stepper (payment → queue → printing → done), problem states that point to support (never an automatic refund), refund status text.
-- **Admin dashboard** (`/admin`): Supabase email OTP login (with optional password fallback), login, overview, Needs Attention, orders, refunds, kiosks + QR codes, settings, diagnostics.
+- **Admin dashboard** (`/admin`): Supabase email link/OTP login (with optional password fallback), admins management, login, overview, Needs Attention, orders, refunds, kiosks + QR codes, settings, diagnostics.
 
 The FastAPI backend for this app lives in `../printkiosk-backend`.
 

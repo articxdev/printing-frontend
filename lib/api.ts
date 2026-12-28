@@ -4,6 +4,7 @@
 
 import type {
   AdminMe,
+  AdminRecord,
   AppConfig,
   AttentionItem,
   Diagnostics,
@@ -147,6 +148,9 @@ export const api = {
     request<LoginResponse>("/admin/auth/supabase-session", { method: "POST", body: { access_token: accessToken } }),
   adminLogout: () => request<{ ok: boolean }>("/admin/logout", { method: "POST" }),
   adminMe: () => request<AdminMe>("/admin/me"),
+  admins: () => request<{ items: AdminRecord[] }>("/admin/admins"),
+  createAdmin: (email: string) => request<AdminRecord>("/admin/admins", { method: "POST", body: { email }, csrf: true }),
+  deleteAdmin: (id: number) => request<{ ok: boolean }>(`/admin/admins/${id}`, { method: "DELETE", csrf: true }),
   overview: () => request<OverviewResponse>("/admin/overview"),
   needsAttention: () => request<{ items: AttentionItem[] }>("/admin/needs-attention"),
   orders: (params: {
