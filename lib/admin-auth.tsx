@@ -14,6 +14,7 @@ interface AdminAuthValue {
   login: (email: string, password: string) => Promise<void>;
   requestOtp: (email: string) => Promise<void>;
   verifyOtp: (email: string, code: string) => Promise<void>;
+  exchangeSupabaseSession: (accessToken: string) => Promise<void>;
   logout: () => Promise<void>;
 }
 
@@ -56,6 +57,15 @@ export function AdminAuthProvider({ children }: { children: ReactNode }) {
     [queryClient],
   );
 
+  const exchangeSupabaseSession = useCallback(
+    async (accessToken: string) => {
+      const res = await api.adminExchangeSupabaseSession(accessToken);
+      setCsrfToken(res.csrf);
+      queryClient.setQueryData(["admin", "me"], { email: res.email, csrf: res.csrf });
+    },
+    [queryClient],
+  );
+
   const logout = useCallback(async () => {
     try {
       await api.adminLogout();
@@ -74,9 +84,10 @@ export function AdminAuthProvider({ children }: { children: ReactNode }) {
       login,
       requestOtp,
       verifyOtp,
+      exchangeSupabaseSession,
       logout,
     }),
-    [meQuery.data, meQuery.isLoading, login, requestOtp, verifyOtp, logout],
+    [meQuery.data, meQuery.isLoading, login, requestOtp, verifyOtp, exchangeSupabaseSession, logout],
   );
 
   return <AdminAuthContext.Provider value={value}>{children}</AdminAuthContext.Provider>;

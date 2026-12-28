@@ -9,6 +9,7 @@ import { ApiError, api } from "@/lib/api";
 
 const requestOtp = vi.fn();
 const verifyOtp = vi.fn();
+const exchangeSupabaseSession = vi.fn();
 const login = vi.fn();
 
 vi.mock("next/navigation", () => ({
@@ -32,6 +33,7 @@ vi.mock("@/lib/admin-auth", () => ({
     isAuthenticated: false,
     requestOtp,
     verifyOtp,
+    exchangeSupabaseSession,
     login,
     logout: vi.fn(),
   }),
@@ -88,5 +90,13 @@ describe("AdminLoginPage (Supabase email OTP)", () => {
     render(<AdminLoginPage />, { wrapper });
     await user.click(screen.getByRole("button", { name: /use password instead/i }));
     expect(screen.getByLabelText(/^password$/i)).toBeInTheDocument();
+  });
+
+  it("exchanges a magic-link access token from the URL hash", async () => {
+    window.history.replaceState(null, "", "/admin/login#access_token=supabase-magic-link-token-123456&type=magiclink");
+    exchangeSupabaseSession.mockResolvedValue(undefined);
+    render(<AdminLoginPage />, { wrapper });
+    await waitFor(() => expect(exchangeSupabaseSession).toHaveBeenCalledWith("supabase-magic-link-token-123456"));
+    expect(window.location.hash).toBe("");
   });
 });

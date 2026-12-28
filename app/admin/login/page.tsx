@@ -17,7 +17,7 @@ type Mode = "otp-email" | "otp-code" | "password";
 
 function LoginForm() {
   const { config } = useAppConfig();
-  const { login, requestOtp, verifyOtp, isAuthenticated, isLoading } = useAdminAuth();
+  const { login, requestOtp, verifyOtp, exchangeSupabaseSession, isAuthenticated, isLoading } = useAdminAuth();
   const router = useRouter();
   const searchParams = useSearchParams();
   const next = searchParams.get("next") || "/admin";
@@ -30,12 +30,34 @@ function LoginForm() {
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [resendIn, setResendIn] = useState(0);
+  const [exchanging, setExchanging] = useState(false);
+  const [exchangeError, setExchangeError] = useState<string | null>(null);
 
   const passwordEnabled = config?.password_login_enabled ?? false;
 
   useEffect(() => {
     if (!isLoading && isAuthenticated) router.replace("/admin");
   }, [isAuthenticated, isLoading, router]);
+
+  // Supabase's default (free-plan) email sends a magic link. Clicking it
+  // redirects here with #access_token=...; exchange it for our admin cookie.
+  useEffect(() => {
+    const hash = window.location.hash;
+    if (!hash.includes("access_token=")) return;
+    const params = new URLSearchParams(hash.replace(/^#/, ""));
+    const accessToken = params.get("access_token");
+    window.history.replaceState(null, "", window.location.pathname + window.location.search);
+    if (!accessToken) return;
+    setExchanging(true);
+    exchangeSupabaseSession(accessToken)
+      .then(finish)
+      .catch((err) => {
+        setExchangeError(friendlyError(err, "That sign-in link is invalid or has expired."));
+        setExchanging(false);
+      });
+    // Run once on mount.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   useEffect(() => {
     if (resendIn <= 0) return;
@@ -64,7 +86,7 @@ function LoginForm() {
       setMode("otp-code");
       setCode("");
       setResendIn(60);
-      setNotice("If this address is an admin, a 6-digit sign-in code has been sent to their email.");
+      setNotice("If this address is an admin, a sign-in link or 6-digit code has been sent to their email.");
     } catch (err) {
       setError(friendlyError(err, "We could not send the sign-in code. Please try again."));
     } finally {
@@ -101,12 +123,12 @@ function LoginForm() {
     }
   }
 
-  if (isLoading) return <PageSpinner label="Checking your session…" />;
+  if (isLoading || exchanging) return <PageSpinner label={exchanging ? "Signing you in…" : "Checking your session…"} />;
 
   const title = mode === "password" ? "Password sign in" : "Email sign-in code";
   const subtitle =
     mode === "otp-email"
-      ? "We will email a one-time code to your admin address."
+      ? "We will email a one-time link or code to your admin address."
       : mode === "otp-code"
         ? `Enter the 6-digit code sent to ${email.trim()}.`
         : "Sign in with your admin password.";
@@ -125,6 +147,11 @@ function LoginForm() {
         </div>
 
         <div className="p-7">
+          {exchangeError && (
+            <p role="alert" className="mb-5 rounded-lg border border-clay-200 bg-clay-50 p-3.5 text-sm text-clay-800">
+              {exchangeError}
+            </p>
+          )}
           {mode === "otp-email" && (
             <form onSubmit={sendCode} className="space-y-5">
               <Field label="Admin email" htmlFor="email">
