@@ -25,7 +25,7 @@ function RevenueChart({ daily }: { daily: { date: string; revenue_paise: number;
         <div key={d.date} className="flex flex-1 flex-col items-center gap-1">
           <span className="text-[10px] tabular-nums text-gray-500">{d.revenue_paise ? formatRupees(d.revenue_paise) : ""}</span>
           <div
-            className="w-full rounded-t-md bg-brand-500 transition-all hover:bg-brand-600"
+            className="w-full rounded-t-md bg-brand-500 transition-colors hover:bg-brand-600"
             style={{ height: `${Math.max(2, (d.revenue_paise / max) * 100)}%` }}
             title={`${d.date}: ${formatRupees(d.revenue_paise)} (${d.orders} orders)`}
           />

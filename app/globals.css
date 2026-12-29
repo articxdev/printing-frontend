@@ -15,12 +15,14 @@
 
   body {
     @apply bg-paper text-ink antialiased select-none;
-    /* Warm ivory canvas with a soft botanical light from the top and subtle paper grain. */
+    /* Warm ivory canvas with a soft ambient light and subtle paper grain.
+       No `background-attachment: fixed` — that forces expensive full-page
+       repaints while scrolling on mobile. */
     background-image:
       radial-gradient(64rem 34rem at 50% -14%, rgba(203, 239, 218, 0.6), transparent 66%),
       radial-gradient(30rem 24rem at 100% 8%, rgba(167, 222, 189, 0.18), transparent 70%),
       url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.028'/%3E%3C/svg%3E");
-    background-attachment: fixed;
+    background-repeat: no-repeat;
   }
 
   ::selection {
@@ -94,7 +96,7 @@
   }
 
   .glass-header {
-    @apply border-b border-gray-200/80 bg-sheet/85 backdrop-blur-xl;
+    @apply border-b border-gray-200/80 bg-sheet/95 backdrop-blur-md;
   }
 
   /* Dark instrument surface used once per screen as a focal anchor. */

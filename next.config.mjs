@@ -33,6 +33,10 @@ const csp = [
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  compress: true,
+  experimental: {
+    optimizePackageImports: ["lucide-react"],
+  },
   async rewrites() {
     if (!API_BASE_URL) return [];
     return [{ source: "/api/:path*", destination: `${API_BASE_URL}/:path*` }];

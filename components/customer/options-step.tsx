@@ -47,7 +47,7 @@ export function OptionsStep({
 
   const rangeValue = rangeMode === "all" ? "" : customRange.trim();
   const key = `${copies}|${color}|${rangeValue}`;
-  const debouncedKey = useDebounced(key, 450);
+  const debouncedKey = useDebounced(key, 300);
   const settled = debouncedKey === key && rangeCheck.ok;
 
   const quote = useQuery({
@@ -177,7 +177,7 @@ export function OptionsStep({
         </p>
       )}
 
-      <div className="sticky bottom-3 z-20 -mx-1 rounded-lg border border-gray-300 bg-sheet/90 p-2 shadow-lift backdrop-blur-xl sm:static sm:mx-0 sm:border-0 sm:bg-transparent sm:p-0 sm:shadow-none">
+      <div className="sticky bottom-3 z-20 -mx-1 rounded-lg border border-gray-300 bg-sheet/90 p-2 shadow-lift backdrop-blur-md sm:static sm:mx-0 sm:border-0 sm:bg-transparent sm:p-0 sm:shadow-none">
         <Button
           size="lg"
           fullWidth

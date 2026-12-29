@@ -24,7 +24,7 @@ function ConfigProvider({ children }: { children: ReactNode }) {
   const query = useQuery({
     queryKey: ["config"],
     queryFn: api.getConfig,
-    staleTime: 5 * 60_000,
+    staleTime: 10 * 60_000,
     retry: (count, error) => !(error instanceof ApiError && error.status >= 400 && error.status < 500) && count < 2,
   });
 
@@ -53,7 +53,12 @@ export function Providers({ children }: { children: ReactNode }) {
     () =>
       new QueryClient({
         defaultOptions: {
-          queries: { retry: 1, refetchOnWindowFocus: false, staleTime: 10_000 },
+          queries: {
+            retry: (count, error) =>
+              !(error instanceof ApiError && error.status >= 400 && error.status < 500) && count < 1,
+            refetchOnWindowFocus: false,
+            staleTime: 30_000,
+          },
         },
       }),
   );
