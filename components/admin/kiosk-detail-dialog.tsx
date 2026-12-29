@@ -1,5 +1,6 @@
 "use client";
 
+import { Download } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 
@@ -50,6 +51,13 @@ export function KioskDetailDialog({ kioskId, onClose }: { kioskId: string | null
             <KioskStatusBadge online={k.online} paused={k.status === "paused"} printerOk={k.printer_ok} />
             {k.fault_hold && <Badge tone="danger">Holding jobs after a fault</Badge>}
             <Badge tone="neutral">Queue {k.queue_length}</Badge>
+            <a
+              href={api.kioskExportUrl(k.id)}
+              download
+              className="ml-auto inline-flex h-9 items-center gap-1.5 rounded-xl border border-gray-200 bg-sheet px-3.5 text-xs font-semibold text-brand-800 shadow-soft hover:bg-brand-50"
+            >
+              <Download className="h-4 w-4" /> Export all data (Excel)
+            </a>
           </div>
 
           <dl className="grid grid-cols-2 gap-x-4 gap-y-3 rounded-2xl border border-gray-200 p-4 sm:grid-cols-3">

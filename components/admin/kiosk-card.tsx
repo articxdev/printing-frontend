@@ -1,7 +1,7 @@
 "use client";
 
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { Eye, Pause, Play, RotateCw } from "lucide-react";
+import { Download, Eye, Pause, Play, RotateCw } from "lucide-react";
 import { useState } from "react";
 
 import { ConfirmDialog } from "./confirm-dialog";
@@ -101,6 +101,14 @@ export function KioskCard({ kiosk, onView }: { kiosk: KioskAdmin; onView: (id: s
         <Button size="sm" variant="ghost" onClick={() => setConfirmRotate(true)}>
           <RotateCw className="h-4 w-4" /> Rotate token
         </Button>
+        <a
+          href={api.kioskExportUrl(kiosk.id)}
+          download
+          className="inline-flex h-9 items-center gap-1.5 rounded-xl px-3.5 text-xs font-medium text-brand-800 hover:bg-brand-50"
+          title="Download all data for this kiosk as an Excel workbook"
+        >
+          <Download className="h-4 w-4" /> Export Excel
+        </a>
       </div>
 
       <ConfirmDialog

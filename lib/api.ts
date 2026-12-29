@@ -192,6 +192,7 @@ export const api = {
   cancelOrder: (id: string) =>
     request<{ ok: boolean; status: string; note: string | null }>(`/admin/orders/${encodeURIComponent(id)}/cancel`, { method: "POST", csrf: true }),
   kiosks: () => request<{ items: KioskAdmin[] }>("/admin/kiosks"),
+  kioskExportUrl: (id: string) => `/api/admin/kiosks/${encodeURIComponent(id)}/export`,
   kioskDetail: (id: string) => request<KioskDetail>(`/admin/kiosks/${encodeURIComponent(id)}`),
   createKiosk: (body: { name: string; location: string; queue_limit?: number }) =>
     request<KioskCreated>("/admin/kiosks", { method: "POST", body, csrf: true }),
