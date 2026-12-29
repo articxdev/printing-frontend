@@ -6,7 +6,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
 
 /**
- * Preview of the PDF the customer selected, rendered by the browser's own PDF
+ * Preview of the file the customer selected, rendered by the browser's built-in
  * viewer from a local blob URL. Nothing is uploaded for this, and the URL is
  * revoked as soon as the file changes or the component unmounts.
  */
@@ -40,19 +40,24 @@ export function PdfPreview({ file, defaultOpen = false }: { file: File | null; d
             href={url}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex h-9 items-center gap-1 rounded-lg px-2 text-sm text-brand-700 underline underline-offset-2"
+            className="inline-flex h-9 items-center gap-1 rounded-lg px-2 text-sm text-brand-700 underline"
           >
             <ExternalLink className="h-4 w-4" /> Open in new tab
           </a>
         </div>
       </div>
-      {open && (
+      {open && (file.type === "image/png" || file.type === "image/jpeg" || /\.(png|jpe?g)$/i.test(file.name)) ? (
+        <div className="flex justify-center rounded-lg border border-gray-200 bg-gray-50 p-2">
+          {/* eslint-disable-next-line @next/next/no-img-element -- local blob URL, not an optimisable asset */}
+          <img src={url} alt="Selected image preview" className="max-h-80 max-w-full rounded object-contain" />
+        </div>
+      ) : open ? (
         <iframe
           src={url}
           title="PDF preview"
-          className="h-80 w-full rounded-lg border border-gray-200 bg-gray-50 sm:h-96"
+          className="h-80 w-full rounded-lg border border-gray-200 bg-white sm:h-96"
         />
-      )}
+      ) : null}
       {open && (
         <p className="text-xs text-gray-500">
           If the preview does not appear on your device, use &quot;Open in new tab&quot;.

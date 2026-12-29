@@ -19,6 +19,7 @@ export interface UploadedOrder {
 }
 
 const MAX_BYTES = 20 * 1024 * 1024;
+const ACCEPTED_EXTENSIONS = /\.(pdf|png|jpe?g)$/i;
 
 export function UploadStep({
   kioskId,
@@ -41,9 +42,9 @@ export function UploadStep({
     setError(null);
     const selected = e.target.files?.[0] ?? null;
     if (!selected) return;
-    if (!selected.name.toLowerCase().endsWith(".pdf")) {
+    if (!ACCEPTED_EXTENSIONS.test(selected.name)) {
       setFile(null);
-      setError("Only PDF files can be printed. Please choose a PDF.");
+      setError("Only PDF, PNG and JPEG files can be printed. Please choose a supported file.");
       return;
     }
     if (selected.size > MAX_BYTES) {
@@ -93,11 +94,11 @@ export function UploadStep({
     <Card className="animate-fade-up space-y-5">
       <div className="border-b border-gray-200/80 pb-5">
         <p className="eyebrow">01 / Document</p>
-        <h2 className="mt-1.5 text-[1.6rem] font-semibold leading-tight tracking-[-0.03em] text-pine-900">Upload your PDF</h2>
-        <p className="mt-1.5 text-sm leading-relaxed text-gray-600">One PDF, up to 20 MB. Your file is deleted after printing.</p>
+        <h2 className="mt-1.5 text-[1.6rem] font-semibold leading-tight tracking-[-0.03em] text-pine-900">Upload your file</h2>
+        <p className="mt-1.5 text-sm leading-relaxed text-gray-600">PDF, PNG or JPEG, up to 20 MB. Images print as one A4 page. Your file is deleted after printing.</p>
       </div>
 
-      <input ref={inputRef} type="file" accept="application/pdf,.pdf" className="sr-only" onChange={pick} aria-label="Choose a PDF file" />
+      <input ref={inputRef} type="file" accept="application/pdf,.pdf,image/png,.png,image/jpeg,.jpg,.jpeg" className="sr-only" onChange={pick} aria-label="Choose a PDF, PNG or JPEG file" />
 
       <button
         type="button"
@@ -108,8 +109,8 @@ export function UploadStep({
         <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-pine-900 text-brand-300 shadow-glow transition-transform group-hover:-translate-y-0.5">
           <Upload className="h-5 w-5" aria-hidden />
         </span>
-        <span className="text-sm font-semibold text-pine-900">{file ? "Choose a different file" : "Tap to choose a PDF"}</span>
-        <span className="text-xs text-gray-500">PDF only · max 20 MB</span>
+        <span className="text-sm font-semibold text-pine-900">{file ? "Choose a different file" : "Tap to choose a file"}</span>
+        <span className="text-xs text-gray-500">PDF, PNG or JPEG · max 20 MB</span>
       </button>
 
       {file && (

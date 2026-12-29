@@ -2,7 +2,7 @@ import { ApiError } from "./api";
 
 const MESSAGES: Record<string, string> = {
   file_too_large: "That file is too large. Please upload a PDF under 20 MB.",
-  not_pdf: "Only PDF files can be printed. Please choose a PDF.",
+  not_pdf: "Only PDF, PNG and JPEG files can be printed. Please choose a supported file.",
   invalid_file:
     "We could not read that PDF. It may be corrupted, password-protected or contain no pages.",
   invalid_page_range: "That page range is not valid. Use something like 1-3,5.",
