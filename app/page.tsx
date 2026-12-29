@@ -2,6 +2,7 @@ import Link from "next/link";
 import { FileUp, CheckCircle2, LockKeyhole, Printer, ScanLine, ShieldCheck, Wallet } from "lucide-react";
 
 import { SiteFooter } from "@/components/site-footer";
+import { CtrlPLogo } from "@/components/brand-logo";
 
 const STEPS = [
   {
@@ -31,10 +32,7 @@ export default function HomePage() {
 
       <div className="relative mx-auto max-w-4xl">
         <header className="flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2.5 font-display font-semibold tracking-tight text-ink">
-            <span className="brand-mark flex h-9 w-9 text-xs font-bold">CP</span>
-            <span className="text-lg">CtrlP</span>
-          </Link>
+          <CtrlPLogo />
           <Link href="/admin" className="quiet-link text-xs font-medium">
             Staff sign in
           </Link>
@@ -51,7 +49,7 @@ export default function HomePage() {
               Your pages, <span className="text-brand-300">ready in minutes.</span>
             </h1>
             <p className="mt-5 max-w-md text-sm leading-relaxed text-brand-100/80 sm:text-base">
-              Walk up to a CtrlP kiosk, scan the QR code, upload a PDF and pay securely. No apps, no accounts — just print and go.
+              Walk up to a CtrlP kiosk, scan the QR code, upload a PDF, PNG or JPEG and pay securely. No apps, no accounts — just print and go.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">

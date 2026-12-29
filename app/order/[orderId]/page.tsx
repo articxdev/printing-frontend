@@ -8,6 +8,7 @@ import { useQuery } from "@tanstack/react-query";
 
 import { useAppConfig } from "@/app/providers";
 import { SiteFooter } from "@/components/site-footer";
+import { CtrlPLogo } from "@/components/brand-logo";
 import { Stepper } from "@/components/customer/stepper";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
@@ -69,10 +70,7 @@ function OrderView() {
       <TestModeBanner />
       <header className="glass-header sticky top-0 z-40">
         <div className="mx-auto flex h-16 max-w-md items-center justify-between px-5">
-          <Link href="/" className="flex items-center gap-2.5">
-            <span className="brand-mark h-9 w-9 text-xs font-bold tracking-tight">CP</span>
-            <span className="text-[15px] font-semibold tracking-tight text-pine-900">CtrlP</span>
-          </Link>
+          <CtrlPLogo />
           <div className="flex min-w-0 items-center gap-3">
             <span className="h-4 w-px bg-gray-300" aria-hidden />
             <span className="selectable max-w-[42vw] truncate font-mono text-[11px] text-gray-600">{orderId}</span>

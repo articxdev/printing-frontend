@@ -7,7 +7,7 @@ import { Providers } from "./providers";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.ctrlp.app";
 const DESCRIPTION =
-  "CtrlP by Nexarrive is a pay-to-print kiosk. Scan the QR code, upload a PDF, pay securely, and collect your printout.";
+  "CtrlP by Nexarrive is a pay-to-print kiosk. Scan the QR code, upload a PDF, PNG or JPEG, pay securely, and collect your printout.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -17,7 +17,17 @@ export const metadata: Metadata = {
   authors: [{ name: "Nexarrive", url: "https://nexarrive.tech" }],
   creator: "Nexarrive",
   publisher: "Nexarrive",
-  keywords: ["CtrlP", "Nexarrive", "print kiosk", "pay to print", "PDF printing", "kiosk printing", "nexarrive.tech"],
+  keywords: ["CtrlP", "Nexarrive", "print kiosk", "pay to print", "PDF printing", "photo printing", "nexarrive.tech"],
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/favicon-32.png", sizes: "32x32", type: "image/png" },
+      { url: "/ctrlp-icon.svg", type: "image/svg+xml" },
+    ],
+    shortcut: "/favicon.ico",
+    apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
+  },
+  manifest: "/site.webmanifest",
   openGraph: {
     type: "website",
     locale: "en_IN",
@@ -25,11 +35,13 @@ export const metadata: Metadata = {
     siteName: "CtrlP by Nexarrive",
     title: "CtrlP — Print, pay, collect",
     description: DESCRIPTION,
+    images: [{ url: "/icon-512.png", width: 512, height: 512, alt: "CtrlP" }],
   },
   twitter: {
     card: "summary",
     title: "CtrlP — Print, pay, collect",
     description: DESCRIPTION,
+    images: ["/icon-512.png"],
   },
   robots: { index: true, follow: true },
 };

@@ -10,6 +10,7 @@ import { useAdminAuth } from "@/lib/admin-auth";
 import { adminRedirectTarget } from "@/lib/admin-guard";
 import { api } from "@/lib/api";
 import { cn } from "@/lib/cn";
+import { CtrlPLogo } from "@/components/brand-logo";
 import { PageSpinner } from "@/components/ui/spinner";
 import { TestModeBanner } from "@/components/ui/test-mode-banner";
 
@@ -99,7 +100,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
         <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col overflow-hidden bg-pine-950 p-5 lg:flex">
           <div aria-hidden className="pointer-events-none absolute -right-20 -top-24 h-56 w-56 rounded-full bg-brand-500/20 blur-3xl" />
           <Link href="/admin" className="relative mb-9 flex items-center gap-3 px-2">
-            <span className="brand-mark h-9 w-9 bg-brand-600 text-xs font-bold tracking-tight">CP</span>
+            <CtrlPLogo href={null} light compact />
             <div>
               <p className="text-[15px] font-semibold tracking-tight text-white">CtrlP</p>
               <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-brand-300">Staff console</p>
@@ -122,7 +123,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
         <div className="min-w-0 flex-1">
           <header className="glass-header sticky top-0 z-30 flex h-14 items-center justify-between px-5 lg:hidden">
             <Link href="/admin" className="flex items-center gap-2.5">
-              <span className="brand-mark h-7 w-7 text-[11px] font-bold tracking-tight">CP</span>
+              <CtrlPLogo href={null} compact />
               <span className="text-sm font-semibold tracking-tight text-ink">Admin</span>
             </Link>
             <button type="button" onClick={() => setMenuOpen((v) => !v)} aria-label="Toggle menu" aria-expanded={menuOpen} className="rounded-md p-2 text-gray-700 hover:bg-gray-100">

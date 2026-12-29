@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowLeft, FileText, ShieldCheck, Wallet } from "lucide-react";
 
 import { SiteFooter } from "@/components/site-footer";
+import { CtrlPLogo } from "@/components/brand-logo";
 
 const DOCS = [
   { href: "/terms", label: "Terms of service", icon: FileText },
@@ -44,7 +45,7 @@ export function LegalPage({
           <div className="pine-surface relative overflow-hidden p-6">
             <div aria-hidden className="pointer-events-none absolute -right-10 -top-12 h-36 w-36 rounded-full bg-brand-400/25 blur-2xl" />
             <div className="relative">
-              <span className="brand-mark mb-4 flex h-9 w-9 bg-brand-600 text-xs font-bold tracking-tight">CP</span>
+              <CtrlPLogo href={null} light compact className="mb-4" />
               <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-brand-300">{eyebrow}</p>
               <h1 className="mt-2 font-display text-2xl font-semibold leading-tight tracking-[-0.03em] text-white">{title}</h1>
               <p className="mt-2 text-xs leading-relaxed text-brand-100/70">{subtitle}</p>

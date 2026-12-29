@@ -5,6 +5,7 @@ import { Suspense, useEffect, useState, type FormEvent } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 
 import { useAppConfig } from "@/app/providers";
+import { CtrlPLogo } from "@/components/brand-logo";
 import { api, setCsrfToken } from "@/lib/api";
 import { ApiError } from "@/lib/api";
 import { Button } from "@/components/ui/button";
@@ -153,7 +154,7 @@ function LoginForm() {
         <div className="pine-surface relative overflow-hidden rounded-none rounded-t-3xl px-7 pb-7 pt-9">
           <div aria-hidden className="pointer-events-none absolute -right-10 -top-12 h-40 w-40 rounded-full bg-brand-400/30 blur-2xl" />
           <div className="relative">
-            <span className="brand-mark mb-5 flex h-9 w-9 bg-brand-600 text-xs font-bold tracking-tight">CP</span>
+            <CtrlPLogo href={null} light compact className="mb-5" />
             <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-brand-300">CtrlP / Staff</p>
             <h1 className="mt-2 text-2xl font-semibold tracking-[-0.03em] text-white">Staff sign in</h1>
             <p className="mt-1 text-sm text-brand-100/70">{subtitle}</p>

@@ -1,0 +1,13 @@
+{
+  "name": "CtrlP by Nexarrive",
+  "short_name": "CtrlP",
+  "description": "Pay-to-print kiosk. Upload a PDF, PNG or JPEG, pay securely, and collect your printout.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f7f5ee",
+  "theme_color": "#0a1e14",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
