@@ -153,6 +153,8 @@ export const api = {
     }),
   getOrder: (orderId: string, token: string) =>
     request<OrderStatusResponse>(`/orders/${encodeURIComponent(orderId)}?token=${encodeURIComponent(token)}`),
+  verifyKioskRelease: (kioskId: string, code: string) =>
+    request<{ ok: boolean; order_id: string }>("/kiosk-release/verify", { method: "POST", body: { kiosk_id: kioskId, code } }),
 
   // ----------------------------------------------------------------- admin
   adminLogin: (email: string, password: string) =>

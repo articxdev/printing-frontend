@@ -192,6 +192,33 @@ function OrderView() {
                 </div>
               )}
 
+              {data.status === "QUEUED" && data.release_code && (
+                <div className="pine-surface relative overflow-hidden p-6 text-center">
+                  <div aria-hidden className="pointer-events-none absolute -right-10 -top-12 h-40 w-40 rounded-full bg-brand-400/25 blur-2xl" />
+                  <div className="relative">
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-300">Your kiosk code</p>
+                    <p className="mt-3 font-display text-5xl font-bold tracking-[0.18em] text-white tabular" aria-label={`Kiosk code ${data.release_code}`}>
+                      {data.release_code}
+                    </p>
+                    <p className="mt-3 text-sm leading-relaxed text-brand-100/80">
+                      Walk to the kiosk and enter this 6-digit code on the screen to start printing.
+                    </p>
+                    {data.release_expires_at && (
+                      <p className="mt-2 text-xs text-brand-300/70">
+                        Code valid until {new Intl.DateTimeFormat("en-IN", { timeStyle: "short" }).format(new Date(data.release_expires_at))}
+                      </p>
+                    )}
+                  </div>
+                </div>
+              )}
+
+              {data.status === "QUEUED" && !data.release_code && !data.release_verified_at && (
+                <div className="rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
+                  Your kiosk code has expired. Please contact support with your order ID:{" "}
+                  <span className="font-semibold">{support}</span>.
+                </div>
+              )}
+
               {data.queue_position !== null && data.status === "QUEUED" && (
                 <p className="rounded-lg border border-brand-100 bg-brand-50 p-4 text-sm text-brand-900">
                   You are position <span className="text-base font-semibold tabular">{data.queue_position}</span> in the queue.

@@ -74,6 +74,9 @@ export interface OrderStatusResponse {
   amount_paise: number | null;
   refund_status: string | null;
   support_contact: string;
+  release_code: string | null;
+  release_expires_at: string | null;
+  release_verified_at: string | null;
 }
 
 // ---------------------------------------------------------------- admin
