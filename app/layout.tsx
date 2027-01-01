@@ -20,6 +20,7 @@ export const metadata: Metadata = {
   keywords: ["CtrlP", "Nexarrive", "print kiosk", "pay to print", "PDF printing", "photo printing", "nexarrive.tech"],
   icons: {
     icon: [
+      { url: "/favicon.svg", type: "image/svg+xml" },
       { url: "/favicon.ico", sizes: "any" },
       { url: "/favicon-32.png", sizes: "32x32", type: "image/png" },
       { url: "/ctrlp-icon.svg", type: "image/svg+xml" },
@@ -35,7 +36,7 @@ export const metadata: Metadata = {
     siteName: "CtrlP by Nexarrive",
     title: "CtrlP — Print, pay, collect",
     description: DESCRIPTION,
-    images: [{ url: "/icon-512.png", width: 512, height: 512, alt: "CtrlP" }],
+    images: [{ url: "/favicon.svg", width: 128, height: 128, alt: "CtrlP" }],
   },
   twitter: {
     card: "summary",

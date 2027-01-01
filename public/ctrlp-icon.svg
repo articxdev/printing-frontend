@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#0A1E14"/>
       <stop offset="1" stop-color="#10623C"/>
     </linearGradient>
   </defs>
-  <rect width="64" height="64" rx="16" fill="url(#bg)"/>
-  <rect x="1" y="1" width="62" height="62" rx="15" fill="none" stroke="#30B573" stroke-opacity="0.35" stroke-width="2"/>
-  <text x="32" y="42" text-anchor="middle" font-family="Plus Jakarta Sans, Poppins, Arial, sans-serif" font-size="27" font-weight="800" letter-spacing="-2" fill="#98E2B8">CP</text>
+  <rect width="128" height="128" rx="28" fill="url(#bg)"/>
+  <rect x="2" y="2" width="124" height="124" rx="26" fill="none" stroke="#30B573" stroke-opacity="0.4" stroke-width="2"/>
+  <text x="64" y="78" text-anchor="middle" font-family="Plus Jakarta Sans, Poppins, Lato, Arial, sans-serif" font-size="37" font-weight="800" letter-spacing="-2" fill="#98E2B8">CtrlP</text>
 </svg>
