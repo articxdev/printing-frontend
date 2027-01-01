@@ -1,5 +1,6 @@
 "use client";
 
+import { LockKeyhole, ShieldCheck } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
@@ -103,6 +104,16 @@ export function ConfirmStep({
         </span>
       </label>
 
+      <div className="flex items-center gap-3 rounded-2xl border border-brand-100 bg-brand-50/70 px-4 py-3">
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white text-brand-700 ring-1 ring-brand-100">
+          <ShieldCheck className="h-5 w-5" aria-hidden />
+        </span>
+        <div className="min-w-0">
+          <p className="font-display text-sm font-semibold text-brand-950">Secured by Cashfree Payments</p>
+          <p className="text-xs text-brand-800">UPI, cards &amp; netbanking · encrypted checkout · no card details stored by CtrlP</p>
+        </div>
+      </div>
+
       <PaymentHint />
 
       {paymentMode && !matches && (
@@ -110,7 +121,14 @@ export function ConfirmStep({
           {modeMismatchMessage(paymentMode, envMode)}
         </p>
       )}
-      {error && <p role="alert" className="rounded-lg border border-clay-200 bg-clay-50 p-3.5 text-sm text-clay-800">{error}</p>}
+      {error && (
+        <div role="alert" className="space-y-1.5 rounded-lg border border-clay-200 bg-clay-50 p-3.5 text-sm text-clay-800">
+          <p className="font-semibold">{error}</p>
+          <p className="text-xs text-clay-700">
+            No money was charged for an unconfirmed attempt. Tap Pay again to open a fresh Cashfree session.
+          </p>
+        </div>
+      )}
 
       <div className="sticky bottom-3 z-20 -mx-1 rounded-lg border border-gray-300 bg-sheet/90 p-2 shadow-lift backdrop-blur-md sm:static sm:mx-0 sm:border-0 sm:bg-transparent sm:p-0 sm:shadow-none">
         <div className="flex flex-col-reverse gap-2 sm:flex-row">
@@ -124,11 +142,14 @@ export function ConfirmStep({
             disabled={!payEnabled}
             className="sm:flex-[2]"
           >
-            {quote.amountPaise >= 0 ? `Pay ${formatRupees(quote.amountPaise)}` : "Pay"}
+            <LockKeyhole className="h-4 w-4" aria-hidden />
+            {paying ? "Opening Cashfree…" : quote.amountPaise >= 0 ? `Pay ${formatRupees(quote.amountPaise)}` : "Pay"}
           </Button>
         </div>
       </div>
-      <p className="text-center text-xs leading-relaxed text-gray-500">Payment opens in a secure Cashfree window. Your order page updates automatically.</p>
+      <p className="text-center text-xs leading-relaxed text-gray-500">
+        Your browser opens Cashfree&apos;s secure checkout. Always confirm the final status on the next page — never by the popup alone.
+      </p>
     </Card>
   );
 }

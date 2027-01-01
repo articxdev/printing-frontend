@@ -111,7 +111,7 @@ export function LegalPage({
           <div className="flex flex-wrap items-center justify-between gap-3 px-1 text-xs text-gray-500">
             <p>Questions about an order? Contact the support address shown on your order page.</p>
           </div>
-          <SiteFooter compact showStaff />
+          <SiteFooter compact />
         </div>
       </div>
     </main>

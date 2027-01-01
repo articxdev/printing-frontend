@@ -4,6 +4,7 @@ import { Download } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 
+import { ConsumablesDialog } from "./consumables-dialog";
 import { InkBars } from "./ink-bars";
 import { OrderDrawer } from "./order-drawer";
 import { Badge } from "@/components/ui/badge";
@@ -17,6 +18,7 @@ import { formatDateTime, formatRupees, timeAgo } from "@/lib/format";
 
 export function KioskDetailDialog({ kioskId, onClose }: { kioskId: string | null; onClose: () => void }) {
   const [orderId, setOrderId] = useState<string | null>(null);
+  const [showConsumables, setShowConsumables] = useState(false);
   const detail = useQuery({
     queryKey: ["admin", "kiosk", kioskId],
     queryFn: () => api.kioskDetail(kioskId as string),
@@ -58,6 +60,7 @@ export function KioskDetailDialog({ kioskId, onClose }: { kioskId: string | null
             >
               <Download className="h-4 w-4" /> Export all data (Excel)
             </a>
+            <Button size="sm" variant="secondary" onClick={() => setShowConsumables(true)}>Paper &amp; ink</Button>
           </div>
 
           <dl className="grid grid-cols-2 gap-x-4 gap-y-3 rounded-2xl border border-gray-200 p-4 sm:grid-cols-3">
@@ -70,6 +73,9 @@ export function KioskDetailDialog({ kioskId, onClose }: { kioskId: string | null
               ["Temperature", k.temperature !== null ? `${k.temperature} °C` : "—"],
               ["Disk free", k.disk_free_mb !== null ? `${k.disk_free_mb} MB` : "—"],
               ["Queue limit", k.queue_limit ? String(k.queue_limit) : "global"],
+              ["Paper sheets left", k.paper_sheets !== null ? `${k.paper_sheets}${k.paper_capacity ? ` / ${k.paper_capacity}` : ""}` : "not tracked"],
+              ["Ink left", k.ink_percent !== null ? `${k.ink_percent}%` : "not tracked"],
+              ["Supplies updated", formatDateTime(k.consumables_updated_at)],
               ["Created", formatDateTime(k.created_at)],
             ].map(([label, value]) => (
               <div key={label}>
@@ -143,6 +149,11 @@ export function KioskDetailDialog({ kioskId, onClose }: { kioskId: string | null
           </section>
         </div>
       )}
+      <ConsumablesDialog
+        kiosk={detail.data ?? null}
+        open={showConsumables}
+        onClose={() => setShowConsumables(false)}
+      />
     </Modal>
   );
 }

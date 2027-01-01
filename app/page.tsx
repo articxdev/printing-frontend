@@ -1,6 +1,10 @@
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
 import { FileUp, CheckCircle2, LockKeyhole, Printer, ScanLine, ShieldCheck, Wallet } from "lucide-react";
 
+import { KioskScanner } from "@/components/customer/kiosk-scanner";
 import { SiteFooter } from "@/components/site-footer";
 import { CtrlPLogo } from "@/components/brand-logo";
 
@@ -26,6 +30,7 @@ const STEPS = [
 ];
 
 export default function HomePage() {
+  const [scannerOpen, setScannerOpen] = useState(false);
   return (
     <main className="relative overflow-hidden px-4 pb-12 pt-5 sm:px-6 sm:pt-8">
       <div aria-hidden className="grid-field pointer-events-none absolute inset-x-0 top-0 h-[520px]" />
@@ -33,11 +38,8 @@ export default function HomePage() {
       <div className="relative mx-auto max-w-4xl">
         <header className="flex items-center justify-between">
           <CtrlPLogo />
-          <Link href="/history" className="quiet-link inline-flex items-center gap-1 text-xs font-medium">
+          <Link href="/history" className="quiet-link text-xs font-medium">
             My orders
-          </Link>
-          <Link href="/admin" className="quiet-link text-xs font-medium">
-            Staff sign in
           </Link>
         </header>
 
@@ -56,10 +58,14 @@ export default function HomePage() {
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2.5 text-sm font-medium text-white ring-1 ring-inset ring-white/20">
-                <ScanLine className="h-4 w-4 text-brand-300" aria-hidden />
+              <button
+                type="button"
+                onClick={() => setScannerOpen(true)}
+                className="inline-flex items-center gap-2 rounded-full bg-brand-500 px-5 py-3 text-sm font-semibold text-pine-950 shadow-glow transition-transform hover:-translate-y-0.5 hover:bg-brand-400 active:scale-[0.98]"
+              >
+                <ScanLine className="h-4 w-4" aria-hidden />
                 Scan a kiosk QR to begin
-              </span>
+              </button>
               <span className="inline-flex items-center gap-2 rounded-full px-3 py-2 text-xs text-brand-100/70">
                 <LockKeyhole className="h-3.5 w-3.5" aria-hidden />
                 Private &amp; deleted after printing
@@ -129,7 +135,8 @@ export default function HomePage() {
           </div>
         </section>
 
-        <SiteFooter showStaff />
+        <SiteFooter />
+        <KioskScanner open={scannerOpen} onClose={() => setScannerOpen(false)} />
       </div>
     </main>
   );

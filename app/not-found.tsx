@@ -12,7 +12,7 @@ export default function NotFound() {
         Go home
       </Link>
       <div className="mt-12">
-        <SiteFooter compact showStaff />
+        <SiteFooter compact />
       </div>
     </main>
   );

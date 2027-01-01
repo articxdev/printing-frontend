@@ -4,6 +4,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Download, Eye, Pause, Play, RotateCw } from "lucide-react";
 import { useState } from "react";
 
+import { ConsumablesDialog } from "./consumables-dialog";
 import { ConfirmDialog } from "./confirm-dialog";
 import { InkBars } from "./ink-bars";
 import { TokenOnceDialog } from "./token-once-dialog";
@@ -20,6 +21,7 @@ export function KioskCard({ kiosk, onView }: { kiosk: KioskAdmin; onView: (id: s
   const { toast } = useToast();
   const queryClient = useQueryClient();
   const [confirmRotate, setConfirmRotate] = useState(false);
+  const [showConsumables, setShowConsumables] = useState(false);
   const [newToken, setNewToken] = useState<string | null>(null);
 
   const invalidate = () => queryClient.invalidateQueries({ queryKey: ["admin"] });
@@ -90,6 +92,21 @@ export function KioskCard({ kiosk, onView }: { kiosk: KioskAdmin; onView: (id: s
 
       <InkBars ink={kiosk.ink_levels} />
 
+      {(kiosk.paper_sheets !== null || kiosk.ink_percent !== null) && (
+        <div className="flex flex-wrap items-center gap-3 rounded-xl border border-brand-100 bg-brand-50/70 px-3 py-2 text-xs">
+          {kiosk.paper_sheets !== null && (
+            <span className={kiosk.paper_sheets <= 20 ? "font-semibold text-clay-700" : "font-medium text-brand-900"}>
+              Paper: {kiosk.paper_sheets}{kiosk.paper_capacity ? ` / ${kiosk.paper_capacity}` : ""} sheets
+            </span>
+          )}
+          {kiosk.ink_percent !== null && (
+            <span className={kiosk.ink_percent <= 15 ? "font-semibold text-clay-700" : "font-medium text-brand-900"}>
+              Ink: {kiosk.ink_percent}%
+            </span>
+          )}
+        </div>
+      )}
+
       <div className="flex flex-wrap gap-2 border-t border-gray-100 pt-4">
         <Button size="sm" variant="secondary" onClick={() => onView(kiosk.id)}>
           <Eye className="h-4 w-4" /> View
@@ -97,6 +114,9 @@ export function KioskCard({ kiosk, onView }: { kiosk: KioskAdmin; onView: (id: s
         <Button size="sm" variant={kiosk.status === "paused" ? "success" : "secondary"} onClick={() => toggle.mutate()} loading={toggle.isPending}>
           {kiosk.status === "paused" ? <Play className="h-4 w-4" /> : <Pause className="h-4 w-4" />}
           {kiosk.status === "paused" ? "Resume" : "Pause"}
+        </Button>
+        <Button size="sm" variant="secondary" onClick={() => setShowConsumables(true)}>
+          Paper &amp; ink
         </Button>
         <Button size="sm" variant="ghost" onClick={() => setConfirmRotate(true)}>
           <RotateCw className="h-4 w-4" /> Rotate token
@@ -111,6 +131,7 @@ export function KioskCard({ kiosk, onView }: { kiosk: KioskAdmin; onView: (id: s
         </a>
       </div>
 
+      <ConsumablesDialog kiosk={kiosk} open={showConsumables} onClose={() => setShowConsumables(false)} />
       <ConfirmDialog
         open={confirmRotate}
         title="Rotate the kiosk token?"

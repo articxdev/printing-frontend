@@ -186,6 +186,10 @@ export interface KioskAdmin {
   disk_free_mb: number | null;
   queue_length: number;
   queue_limit: number | null;
+  paper_sheets: number | null;
+  paper_capacity: number | null;
+  ink_percent: number | null;
+  consumables_updated_at: string | null;
   created_at: string | null;
 }
 

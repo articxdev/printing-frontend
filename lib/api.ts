@@ -206,6 +206,8 @@ export const api = {
   resumeKiosk: (id: string) => request<{ ok: boolean; status: string }>(`/admin/kiosks/${encodeURIComponent(id)}/resume`, { method: "POST", csrf: true }),
   rotateKioskToken: (id: string) =>
     request<{ id: string; token: string; note: string }>(`/admin/kiosks/${encodeURIComponent(id)}/rotate-token`, { method: "POST", csrf: true }),
+  updateKioskConsumables: (id: string, body: { paper_sheets?: number; paper_capacity?: number; ink_percent?: number; refill?: boolean }) =>
+    request<KioskAdmin>(`/admin/kiosks/${encodeURIComponent(id)}/consumables`, { method: "PUT", body, csrf: true }),
   settings: () => request<Settings>("/admin/settings"),
   updateSettings: (changes: Partial<Settings>) => request<Settings>("/admin/settings", { method: "PUT", body: changes, csrf: true }),
   diagnostics: () => request<Diagnostics>("/admin/diagnostics"),

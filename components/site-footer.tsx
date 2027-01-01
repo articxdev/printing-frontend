@@ -5,7 +5,7 @@ export const COMPANY_NAME = "Nexarrive";
 export const COMPANY_URL = "https://nexarrive.tech";
 
 /** Shared customer-facing footer: brand, legal links and Nexarrive attribution. */
-export function SiteFooter({ compact = false, showStaff = false }: { compact?: boolean; showStaff?: boolean }) {
+export function SiteFooter({ compact = false }: { compact?: boolean }) {
   return (
     <footer className={compact ? "pt-6" : "mt-10 border-t border-gray-200 pt-6"}>
       <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
@@ -25,7 +25,6 @@ export function SiteFooter({ compact = false, showStaff = false }: { compact?: b
           <Link href="/terms" className="quiet-link">Terms</Link>
           <Link href="/privacy" className="quiet-link">Privacy</Link>
           <Link href="/refund" className="quiet-link">Refund policy</Link>
-          {showStaff && <Link href="/admin" className="quiet-link">Staff</Link>}
         </nav>
       </div>
       {!compact && (
