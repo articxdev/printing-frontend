@@ -49,14 +49,14 @@ export function Modal({ open, onClose, title, description, children, footer, siz
         aria-modal="true"
         aria-labelledby="modal-title"
         className={cn(
-          "flex max-h-[92vh] w-full animate-pop-in flex-col overflow-hidden rounded-t-3xl border border-gray-200 bg-sheet shadow-lift sm:rounded-3xl",
+          "flex max-h-[92dvh] w-full animate-pop-in flex-col overflow-hidden rounded-t-3xl border border-gray-200 bg-sheet shadow-lift sm:rounded-3xl",
           widths[size],
         )}
       >
-        <div className="flex items-start justify-between gap-4 border-b border-gray-200 p-6">
-          <div>
-            <h2 id="modal-title" className="text-lg font-semibold tracking-tight text-ink">{title}</h2>
-            {description && <p className="mt-1 text-sm text-gray-500">{description}</p>}
+        <div className="flex items-start justify-between gap-3 border-b border-gray-200 p-4 sm:p-5">
+          <div className="min-w-0">
+            <h2 id="modal-title" className="text-base font-semibold tracking-tight text-ink sm:text-lg">{title}</h2>
+            {description && <p className="mt-0.5 text-xs text-gray-500 sm:text-sm">{description}</p>}
           </div>
           <button
             type="button"
@@ -67,8 +67,8 @@ export function Modal({ open, onClose, title, description, children, footer, siz
             <X className="h-4 w-4" />
           </button>
         </div>
-        <div className="overflow-y-auto p-6">{children}</div>
-        {footer && <div className="flex justify-end gap-2 border-t border-gray-200 bg-gray-50 p-4">{footer}</div>}
+        <div className="overflow-y-auto p-4 sm:p-5">{children}</div>
+        {footer && <div className="flex justify-end gap-2 border-t border-gray-200 bg-gray-50 p-3 sm:p-4">{footer}</div>}
       </div>
     </div>
   );

@@ -132,23 +132,23 @@ export function KioskScanner({ open, onClose }: { open: boolean; onClose: () => 
       open={open}
       onClose={onClose}
       title="Scan a kiosk"
-      description="Point your camera at the QR code on the kiosk, or enter its ID."
-      size="md"
+      description="Point your camera at the kiosk QR code."
+      size="sm"
       footer={
-        <Button variant="secondary" onClick={onClose}>
+        <Button variant="secondary" size="sm" onClick={onClose}>
           <X className="h-4 w-4" /> Close
         </Button>
       }
     >
-      <div className="space-y-5">
+      <div className="space-y-3">
         <div className="relative overflow-hidden rounded-2xl bg-pine-950">
           {cameraError ? (
-            <div className="flex aspect-square flex-col items-center justify-center gap-3 p-6 text-center text-sm text-brand-100/80 sm:aspect-[16/10]">
-              <Camera className="h-8 w-8 text-brand-300" aria-hidden />
-              <p className="max-w-xs leading-relaxed">{cameraError}</p>
+            <div className="flex h-44 flex-col items-center justify-center gap-2 p-4 text-center text-xs text-brand-100/80 sm:h-52">
+              <Camera className="h-7 w-7 text-brand-300" aria-hidden />
+              <p className="max-w-[260px] leading-relaxed">{cameraError}</p>
             </div>
           ) : (
-            <div className="relative aspect-square w-full sm:aspect-[16/10]">
+            <div className="relative h-48 w-full sm:h-60">
               <video
                 ref={videoRef}
                 muted
@@ -158,10 +158,10 @@ export function KioskScanner({ open, onClose }: { open: boolean; onClose: () => 
                 aria-label="Camera view for scanning a kiosk QR code"
               />
               <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-                <div className="h-40 w-40 rounded-2xl border-2 border-brand-300/90 shadow-[0_0_0_999px_rgba(0,0,0,0.45)] sm:h-44 sm:w-44" />
+                <div className="h-32 w-32 rounded-2xl border-2 border-brand-300/90 shadow-[0_0_0_999px_rgba(0,0,0,0.45)] sm:h-40 sm:w-40" />
               </div>
               {!cameraActive && (
-                <p className="absolute inset-x-0 bottom-3 text-center text-xs text-brand-100/80">Starting camera…</p>
+                <p className="absolute inset-x-0 bottom-2 text-center text-[11px] text-brand-100/80">Starting camera…</p>
               )}
             </div>
           )}
