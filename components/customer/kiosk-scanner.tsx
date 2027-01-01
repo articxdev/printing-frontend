@@ -1,6 +1,6 @@
 "use client";
 
-import { Camera, QrCode } from "lucide-react";
+import { Camera, QrCode, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 
@@ -13,17 +13,23 @@ interface BarcodeDetectorLike {
 }
 type DetectorCtor = new (options: { formats: string[] }) => BarcodeDetectorLike;
 
-function extractKioskId(raw: string): string | null {
+/** Accepts a kiosk QR URL (/machine/<id>) or a bare kiosk ID. */
+export function extractKioskId(raw: string): string | null {
+  const clean = raw.trim();
+  if (!clean) return null;
   try {
-    const url = new URL(raw, window.location.origin);
+    const url = new URL(clean, window.location.origin);
     const m = /^\/machine\/([^/]+)/.exec(url.pathname);
     if (m) return decodeURIComponent(m[1]);
-    if (/^\/k\/([^/]+)/.test(url.pathname)) return decodeURIComponent(url.pathname.split("/")[2]);
   } catch {
-    // Not a URL; treat as a bare kiosk ID.
+    // Not a URL — try parsing as a bare kiosk ID below.
   }
-  const clean = raw.trim().replace(/^.*\/machine\//, "").replace(/^.*\/k\//, "").split(/[/?#]/)[0];
-  return /^[A-Za-z0-9_-]{1,40}$/.test(clean) ? clean : null;
+  const bare = clean
+    .replace(/^.*\/machine\//, "")
+    .replace(/^.*\/k\//, "")
+    .split(/[/?#]/)[0]
+    .trim();
+  return /^[A-Za-z0-9_-]{1,40}$/.test(bare) ? bare : null;
 }
 
 export function KioskScanner({ open, onClose }: { open: boolean; onClose: () => void }) {
@@ -31,19 +37,26 @@ export function KioskScanner({ open, onClose }: { open: boolean; onClose: () => 
   const videoRef = useRef<HTMLVideoElement>(null);
   const [manual, setManual] = useState("");
   const [cameraError, setCameraError] = useState<string | null>(null);
-  const [scanning, setScanning] = useState(false);
+  const [cameraActive, setCameraActive] = useState(false);
 
   const go = useCallback(
     (kioskId: string) => {
       setCameraError(null);
+      setManual("");
       onClose();
       router.push(`/machine/${encodeURIComponent(kioskId)}`);
     },
     [onClose, router],
   );
+  const goRef = useRef(go);
+  goRef.current = go;
 
   useEffect(() => {
-    if (!open || scanning) return;
+    if (!open) {
+      setCameraActive(false);
+      setCameraError(null);
+      return;
+    }
     const Detector = (window as unknown as { BarcodeDetector?: DetectorCtor }).BarcodeDetector;
     if (!Detector || !navigator.mediaDevices?.getUserMedia) {
       setCameraError("Camera QR scanning is not supported in this browser. Enter the kiosk ID below.");
@@ -54,6 +67,13 @@ export function KioskScanner({ open, onClose }: { open: boolean; onClose: () => 
     let timer = 0;
     setCameraError(null);
 
+    const stop = () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+      stream?.getTracks().forEach((t) => t.stop());
+      stream = null;
+    };
+
     (async () => {
       try {
         stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
@@ -61,57 +81,88 @@ export function KioskScanner({ open, onClose }: { open: boolean; onClose: () => 
           stream.getTracks().forEach((t) => t.stop());
           return;
         }
-        setScanning(true);
+        setCameraActive(true);
         const video = videoRef.current;
         if (!video) return;
         video.srcObject = stream;
         await video.play();
-        const detector = new Detector({ formats: ["qr_code"] });
+
+        let detector: BarcodeDetectorLike;
+        try {
+          detector = new Detector({ formats: ["qr_code"] });
+        } catch {
+          setCameraError("QR detection is unavailable in this browser. Enter the kiosk ID below.");
+          stop();
+          setCameraActive(false);
+          return;
+        }
         const tick = async () => {
-          if (cancelled) return;
+          if (cancelled || !video) return;
           try {
             const found = await detector.detect(video);
             const id = found.length ? extractKioskId(found[0].rawValue) : null;
             if (id) {
-              stream?.getTracks().forEach((t) => t.stop());
-              setScanning(false);
-              go(id);
+              stop();
+              setCameraActive(false);
+              goRef.current(id);
               return;
             }
           } catch {
-            // Ignore transient detection errors.
+            // Transient frame decode errors are expected while aiming.
           }
           timer = window.setTimeout(tick, 250);
         };
         tick();
       } catch {
         setCameraError("Camera access was denied or unavailable. Enter the kiosk ID below.");
-        setScanning(false);
+        setCameraActive(false);
       }
     })();
 
     return () => {
-      cancelled = true;
-      window.clearTimeout(timer);
-      stream?.getTracks().forEach((t) => t.stop());
-      setScanning(false);
+      stop();
+      setCameraActive(false);
     };
-  }, [open, go, scanning]);
+    // Only start/stop when the modal opens or closes — never on state changes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open]);
 
   return (
-    <Modal open={open} onClose={onClose} title="Scan a kiosk" description="Point your camera at the QR code on the kiosk." size="sm">
-      <div className="space-y-4">
+    <Modal
+      open={open}
+      onClose={onClose}
+      title="Scan a kiosk"
+      description="Point your camera at the QR code on the kiosk, or enter its ID."
+      size="md"
+      footer={
+        <Button variant="secondary" onClick={onClose}>
+          <X className="h-4 w-4" /> Close
+        </Button>
+      }
+    >
+      <div className="space-y-5">
         <div className="relative overflow-hidden rounded-2xl bg-pine-950">
-          <video ref={videoRef} muted playsInline className="aspect-[4/3] w-full object-cover" />
-          {!cameraError && (
-            <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-              <div className="h-44 w-44 rounded-2xl border-2 border-brand-300/80 shadow-[0_0_0_999px_rgba(0,0,0,0.45)]" />
-            </div>
-          )}
-          {cameraError && (
-            <div className="flex aspect-[4/3] flex-col items-center justify-center gap-2 p-6 text-center text-sm text-brand-100/80">
+          {cameraError ? (
+            <div className="flex aspect-square flex-col items-center justify-center gap-3 p-6 text-center text-sm text-brand-100/80 sm:aspect-[16/10]">
               <Camera className="h-8 w-8 text-brand-300" aria-hidden />
-              <p>{cameraError}</p>
+              <p className="max-w-xs leading-relaxed">{cameraError}</p>
+            </div>
+          ) : (
+            <div className="relative aspect-square w-full sm:aspect-[16/10]">
+              <video
+                ref={videoRef}
+                muted
+                autoPlay
+                playsInline
+                className="h-full w-full object-cover"
+                aria-label="Camera view for scanning a kiosk QR code"
+              />
+              <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+                <div className="h-40 w-40 rounded-2xl border-2 border-brand-300/90 shadow-[0_0_0_999px_rgba(0,0,0,0.45)] sm:h-44 sm:w-44" />
+              </div>
+              {!cameraActive && (
+                <p className="absolute inset-x-0 bottom-3 text-center text-xs text-brand-100/80">Starting camera…</p>
+              )}
             </div>
           )}
         </div>
@@ -125,10 +176,17 @@ export function KioskScanner({ open, onClose }: { open: boolean; onClose: () => 
           className="space-y-3"
         >
           <Field label="Or enter the kiosk ID" htmlFor="kiosk-id" hint="Printed on the kiosk label, e.g. kiosk-1.">
-            <div className="flex gap-2">
-              <Input id="kiosk-id" value={manual} onChange={(e) => setManual(e.target.value)} placeholder="kiosk-1" />
-              <Button type="submit" disabled={!extractKioskId(manual)}>
-                <QrCode className="h-4 w-4" /> Go
+            <div className="flex flex-col gap-2 sm:flex-row">
+              <Input
+                id="kiosk-id"
+                value={manual}
+                onChange={(e) => setManual(e.target.value)}
+                placeholder="kiosk-1"
+                autoComplete="off"
+                className="min-w-0 flex-1"
+              />
+              <Button type="submit" disabled={!extractKioskId(manual)} className="sm:w-auto">
+                <QrCode className="h-4 w-4" /> Go to kiosk
               </Button>
             </div>
           </Field>
