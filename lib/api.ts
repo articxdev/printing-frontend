@@ -4,6 +4,7 @@
 
 import type {
   AdminMe,
+  HistoryOrder,
   AdminRecord,
   AppConfig,
   AttentionItem,
@@ -153,6 +154,9 @@ export const api = {
     }),
   getOrder: (orderId: string, token: string) =>
     request<OrderStatusResponse>(`/orders/${encodeURIComponent(orderId)}?token=${encodeURIComponent(token)}`),
+  getOrderByHistoryToken: (orderId: string, h: string) =>
+    request<OrderStatusResponse>(`/orders/${encodeURIComponent(orderId)}?h=${encodeURIComponent(h)}`),
+  myOrders: () => request<{ items: HistoryOrder[]; days: number }>("/orders/mine"),
   verifyKioskRelease: (kioskId: string, code: string) =>
     request<{ ok: boolean; order_id: string }>("/kiosk-release/verify", { method: "POST", body: { kiosk_id: kioskId, code } }),
 

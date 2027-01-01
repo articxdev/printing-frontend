@@ -27,15 +27,16 @@ function OrderView() {
   const params = useParams<{ orderId: string }>();
   const orderId = params?.orderId ?? "";
   const searchParams = useSearchParams();
-  const token = searchParams.get("token") ?? loadOrderStatus(orderId)?.token ?? "";
+  const token = searchParams.get("token") ?? "";
+  const h = searchParams.get("h") ?? "";
   const { supportContact: fallbackSupport } = useAppConfig();
   const online = useOnline();
   const [pendingLong, setPendingLong] = useState(false);
 
   const order = useQuery({
-    queryKey: ["order", orderId, token],
-    queryFn: () => api.getOrder(orderId, token),
-    enabled: Boolean(orderId && token),
+    queryKey: ["order", orderId, token || h],
+    queryFn: () => (token ? api.getOrder(orderId, token) : api.getOrderByHistoryToken(orderId, h)),
+    enabled: Boolean(orderId && (token || h)),
     retry: 1,
     refetchInterval: (query) => {
       const err = query.state.error;
@@ -81,7 +82,7 @@ function OrderView() {
       <main className="mx-auto w-full max-w-md animate-fade-up space-y-5 px-5 py-7 pb-20 sm:px-4">
         {!online && <ErrorBanner message="You are offline. We will keep trying to reconnect." />}
 
-        {!token && (
+        {!token && !h && (
           <Card>
             <h1 className="text-lg font-semibold tracking-tight">Order link incomplete</h1>
             <p className="mt-2 text-sm leading-relaxed text-gray-600">
@@ -91,9 +92,9 @@ function OrderView() {
           </Card>
         )}
 
-        {token && order.isLoading && <PageSpinner label="Loading your order…" />}
+        {(token || h) && order.isLoading && <PageSpinner label="Loading your order…" />}
 
-        {token && notFound && (
+        {(token || h) && notFound && (
           <Card className="space-y-3">
             <h1 className="text-lg font-semibold tracking-tight">Order not found</h1>
             <p className="text-sm leading-relaxed text-gray-600">This order does not exist, or the link is no longer valid.</p>
@@ -103,7 +104,7 @@ function OrderView() {
           </Card>
         )}
 
-        {token && order.isError && !notFound && (
+        {(token || h) && order.isError && !notFound && (
           <ErrorBanner message={errorMessage(order.error)} onRetry={() => order.refetch()} />
         )}
 

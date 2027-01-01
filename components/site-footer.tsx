@@ -21,6 +21,7 @@ export function SiteFooter({ compact = false, showStaff = false }: { compact?: b
           </a>
         </p>
         <nav aria-label="Legal" className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs">
+          <Link href="/history" className="quiet-link font-medium">My orders</Link>
           <Link href="/terms" className="quiet-link">Terms</Link>
           <Link href="/privacy" className="quiet-link">Privacy</Link>
           <Link href="/refund" className="quiet-link">Refund policy</Link>

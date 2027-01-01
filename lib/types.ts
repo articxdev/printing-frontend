@@ -86,6 +86,18 @@ export interface AdminMe {
   expires_in_seconds: number;
 }
 
+export interface HistoryOrder {
+  order_id: string;
+  status: OrderStatus;
+  created_at: string | null;
+  amount_paise: number | null;
+  pages: number | null;
+  copies: number | null;
+  color: boolean | null;
+  filename: string | null;
+  history_token: string;
+}
+
 export interface AdminRecord {
   id: number;
   email: string;

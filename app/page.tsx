@@ -33,6 +33,9 @@ export default function HomePage() {
       <div className="relative mx-auto max-w-4xl">
         <header className="flex items-center justify-between">
           <CtrlPLogo />
+          <Link href="/history" className="quiet-link inline-flex items-center gap-1 text-xs font-medium">
+            My orders
+          </Link>
           <Link href="/admin" className="quiet-link text-xs font-medium">
             Staff sign in
           </Link>

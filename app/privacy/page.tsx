@@ -50,8 +50,9 @@ export default function PrivacyPage() {
           heading: "Questions and requests",
           body: (
             <p>
-              Contact support using the address shown on your order page if you want an order looked at or removed. Include
-              your order ID so we can locate it.
+              We use a browser cookie to remember your orders for 30 days so you can find them under{" "}
+              <a href="/history" className="font-semibold text-brand-700 underline decoration-brand-300 underline-offset-4">My orders</a>{" "}
+              without creating an account. Clearing cookies removes that link.
             </p>
           ),
         },
